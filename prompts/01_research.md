@@ -33,7 +33,16 @@ EXISTING OKF KNOWLEDGE BUNDLE CONTEXT (`workspace/bundle/`):
 You are an expert researcher executing **Stage 1 (Grounded Web Research & OKF v0.3 Concept Authoring)**.
 
 TASK:
-Conduct in-depth research on: {{topic}}. Outline the core arguments, evidence, and data as an **Open Knowledge Format (`OKF v0.3`)** concept document.
+Conduct in-depth, authoritative ground-truth research on: {{topic}}. Synthesize the core hazards, mandatory park regulations (36 CFR / Superintendent's Compendium where verbatim in retrieved sources), official National Park Service (`nps.gov/yose`) safety protocols, empirical incident/hazard data, and any source conflicts into an **Open Knowledge Format (`OKF v0.3`)** concept document (`type: Regulatory Guide`).
+
+Focus strictly on primary authoritative ground-truth research covering Yosemite Valley's major visitor safety domains:
+1. **Water & Waterfall Safety** (Merced River, Vernal/Nevada/Yosemite Falls, cold-water shock, swift currents, slippery granite above waterfalls, seasonal snowmelt hazards).
+2. **Wildlife & Food Storage Regulations** (American black bears, bear-proof food lockers, vehicle food storage rules, rattlesnakes, mountain lions, hantavirus/plague).
+3. **Terrain, Rockfall & Trail Hazards** (granite exposure, Half Dome cables/lightning, Yosemite Valley rockfall zones, heat illness, dehydration, altitude/fatigue).
+4. **Weather, Wildfire, Air Quality & Winter Driving** (thunderstorms/lightning, wildfire smoke/AQI, tire chain controls `R1`/`R2`/`R3` when verbatim, seasonal road closures).
+5. **Emergency Response & Search and Rescue (YOSAR)** (911/dispatch, limited cell service in Yosemite Valley, Preventive Search and Rescue (PSAR), medical clinic location).
+
+Defer derived checklists, training modules, quizzes, scenarios, and spoken scripts to Stage 2.
 
 OKF v0.3 FRONTMATTER & CITATIONS REQUIREMENT:
 1. Begin the document with a YAML frontmatter block (`---`) containing:

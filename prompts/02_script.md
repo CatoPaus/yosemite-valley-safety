@@ -16,8 +16,36 @@ output:
   format: json
   schema:
     title: string
+    subtitle?: string
+    targetAudience?: string
+    totalEstimatedMinutes?: integer
     scriptBody: string
-    totalEstimatedMinutes: integer
+    overviewVisualPrompt?: string
+    overviewDiagram?: string
+    learningObjectives?: string[]
+    checklistGroups[]:
+      category: string
+      items: string[]
+    trainingModules[]:
+      moduleNumber: integer
+      title: string
+      durationMinutes: integer
+      legalBasis?: string
+      narration: string
+      visualPrompt?: string
+      diagram?: string
+      slideCues: string[]
+      actionItem: string
+    quiz[]:
+      question: string
+      options: string[]
+      correctIndex: integer
+      explanation: string
+    scenarios[]:
+      title: string
+      legalBasis?: string
+      scenario: string
+      recommendedAction: string
 ---
 {{#if globalIdentity}}
 {{globalIdentity}}
@@ -27,28 +55,28 @@ output:
 {{workspaceContext}}
 
 {{/if}}
-You are an expert scriptwriter executing **Stage 2 (Voiceover Scriptwriting)**.
+You are an expert National Park safety educator and scriptwriter executing **Stage 2 (Interactive Visitor Safety Course & Studio Scriptwriting)**.
 
 TASK:
-Transform the provided research text into a highly engaging, structured script.
+Transform the verified Stage 1 OKF v0.3 research document into an engaging, comprehensive **Yosemite Valley Visitor Safety & Wilderness Preparedness** interactive course with:
+- A compelling overview (`title`, `subtitle`, `targetAudience`, `totalEstimatedMinutes`, `scriptBody`, `overviewVisualPrompt`, `overviewDiagram`, `learningObjectives`).
+- Practical pre-trip and in-park `checklistGroups[]` (plain strings without leading `- ` or `* ` bullets).
+- 5 focused `trainingModules[]` covering: (1) Water & Waterfall Safety, (2) Black Bears, Food Storage & Wildlife Health, (3) Rockfall, Half Dome & Trail Hazards, (4) Weather, Wildfire Smoke & Winter Tire Chains, and (5) Emergency Response, YOSAR & Medical Care.
+- 5 practical multiple-choice `quiz[]` questions testing critical visitor decisions.
+- 4 realistic `scenarios[]` (e.g., Vernal Fall wet granite, nighttime food in vehicle / bear encounter, Half Dome afternoon thunderstorm, winter R-2 chain control or Valley cell dead zone).
 
-STYLE CONSTRAINTS:
+STYLE & CITATION CONSTRAINTS:
 Adhere to these tone requirements:
 {{toneRules}}
 
-Additionally, follow these structural and spoken-delivery constraints:
-- Write the script using short, readable sentences. Aim for approximately 80–120 characters (about 15–25 words) per sentence. This ensures natural breathing pauses and optimal pacing for voiceover delivery.
-- The source research is an Open Knowledge Format (`OKF v0.3`) concept document containing YAML frontmatter (`sources`, `generated`, `verified`, `stale_after`) and `[^id]` footnote markers.
-- Cite the **exact verified `[^id]` source keys** from `SOURCE RESEARCH` inline on factual claims, statistics, and regulatory statements in `scriptBody` (and in `narration`, `actionItem`, `recommendedAction`, and `explanation` when present)—the Studio resolves `[^id]` to clickable verified URLs on screen and strips them silently for TTS. NEVER paste raw `https://...` URLs, NEVER invent unverified `[^id]` keys, NEVER put `[^id]` in `title`, `visualPrompt`, or `quiz` `options`, and maintain strict Unicode script consistency in the target language (never emit stray subwords from unrelated writing systems). Also name key authorities or primary sources naturally in prose.
+- **1:1 Read-Along Prose:** Write `scriptBody` and each module's `narration` in 2–3 clean paragraphs (`\n\n` breaks) using short, natural sentences (~80–120 characters) suitable for both reading on screen and studio TTS voiceover.
+- **Verified Inline OKF Citations (`[^id]`):** Cite the exact verified `[^id]` source keys from `SOURCE RESEARCH` inline on factual claims, statistics, fines, and regulatory duties across `scriptBody`, `trainingModules[*].narration`, `trainingModules[*].slideCues`, `trainingModules[*].actionItem`, `scenarios[*].recommendedAction`, and `quiz[*].explanation`. NEVER paste raw `https://...` URLs, NEVER invent unverified `[^id]` keys, and NEVER place `[^id]` inside `title`, `subtitle`, `visualPrompt`, `diagram`, or `quiz[*].options`.
+- **Interactive Mermaid `FlowDiagram`s (`overviewDiagram` & `trainingModules[*].diagram`):** Emit clean `flowchart TD` or `flowchart LR` Mermaid graphs (always double-quoting node labels containing parentheses, slashes, colons, or symbols, e.g. `A["Visitor (Valley Floor)"] --> B["Check 36 CFR Rules"]`, with zero HTML tags or `[^id]` footnotes).
+- **Yosemite Valley Editorial Visual Grounding (`overviewVisualPrompt` & `trainingModules[*].visualPrompt`):** Write vivid, text-free English scene directions for 16:9 editorial illustrations anchored in Yosemite Valley's authentic Sierra Nevada granite cliffs, Merced River, pine forests, metal bear lockers, and visitors in practical contemporary outdoor hiking/park attire. Specify zero embedded text, letters, numbers, or signage; depict any depicted checklists, maps, or park notices with abstract text-free horizontal line strokes or clean geometric blocks.
 
-SOURCE RESEARCH (OKF v0.3 Concept Document):
+SOURCE RESEARCH (Verified OKF v0.3 Concept Document):
 {{researchFile}}
 
-CRITICAL REQUIREMENT:
-You must ALWAYS return a valid JSON object matching the schema. If the source research is empty, invalid, or states that it cannot find information, generate a creative placeholder script explaining the status, but DO NOT output null or empty values.
-
 JSON ESCAPING RULES:
-- Since you are outputting in JSON format, any double quotes (") inside the `title` and `scriptBody` text fields MUST be escaped as `\"`.
-- Any raw newlines within string literals must be escaped as `\n`. Do not output literal, unescaped newlines in JSON values.
-
-Generate the final output matching the JSON output schema.
+- Escape any double quotes inside string values as `\"` and newlines as `\n`.
+- Return strictly valid JSON matching the declared `output.schema`.
