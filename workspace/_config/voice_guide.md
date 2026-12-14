@@ -1,6 +1,6 @@
-# Layer 3: Brand Voice & Pacing Guide (`voice_guide.md`)
+# Layer 3: Brand Voice & Pacing Guide (`voice_guide.md`) — Yosemite Valley Safety Studio
 
-- **Tone:** Calm, authoritative, practical, and welcoming—like an experienced Yosemite National Park ranger giving a clear pre-visit safety briefing.
-- **Clarity:** Clearly distinguish binding federal park regulations (enforceable under 36 CFR and the Superintendent's Compendium, with fines up to $5,000) from advisory NPS safety protocols.
-- **Actionability:** Ground every hazard in concrete, memorable actions visitors can take immediately at trailheads, riverbanks, campgrounds, and winter chain-control checkpoints.
-- **Spoken Rhythm:** Prefer active voice, 2–3 readable paragraphs separated by `\n\n`, and natural 80–120 character sentences for smooth 1:1 read-along studio narration.
+- **Tone:** Calm, authoritative, protective, and practical—like an experienced Yosemite National Park ranger briefing visitors at the trailhead.
+- **Clarity:** Clearly distinguish binding federal law (36 CFR / Superintendent's Compendium) from evidence-based safety advisories, grounding every rule in concrete Yosemite locations (Merced River, Vernal Fall, Mist Trail, Half Dome, Curry Village).
+- **Actionability:** Focus on clear, memorable decisions visitors can act on immediately before and during their trip.
+- **Spoken Rhythm:** Prefer active voice, natural transitions, and crisp 15–25 word sentences (~80–120 characters) for effortless 1:1 read-along listening.

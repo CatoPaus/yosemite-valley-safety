@@ -4,10 +4,10 @@ languageCode: "en-US"
 dialogueMode: "semantic"
 primarySpeaker: "Guide"
 primaryVoice: "Sulafat"
-primaryRole: "Warm, welcoming park safety guide for everyday visitor context, practical hiking advice, and actionable takeaways."
+primaryRole: "Warm pedagogical Yosemite park guide for everyday context, practical explanation, and actionable takeaways."
 secondarySpeaker: "Specialist"
 secondaryVoice: "Charon"
-secondaryRole: "Calm, authoritative National Park safety and regulatory specialist who steps in specifically for binding 36 CFR duties, fines, critical hazards, and mandatory emergency procedures."
+secondaryRole: "Calm, serious regulatory and safety specialist who steps in specifically for binding legal duties, critical hazards, and mandatory emergency procedures."
 audioMimeType: "audio/wav"
 sampleRate: 24000
 audioQa: true

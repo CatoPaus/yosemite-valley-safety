@@ -7,4 +7,4 @@ license: Apache-2.0
 
 # Subdirectories
 
-* [research](research/index.md) - Authoritative National Park Service regulatory framework, hazard profiles, empirical incident data, and emergency response protocols governing visitor safety and wilderness preparedness in Yosemite Valley.
+* [research](research/index.md) - Authoritative ground-truth synthesis of National Park Service regulations, USGS/NPS natural-hazard assessments, zoonotic and waterborne health guidance, and YOSAR emergency response protocols for Yosemite Valley and adjacent backcountry corridors.
