@@ -7,4 +7,4 @@ license: Apache-2.0
 
 # Subdirectories
 
-* [research](research/index.md) - Authoritative ground-truth synthesis of National Park Service regulations, USGS/NPS natural-hazard assessments, zoonotic and waterborne health guidance, and YOSAR emergency response protocols for Yosemite Valley and adjacent backcountry corridors.
+* [research](research/index.md) - Authoritative, primary-source synthesis of Yosemite Valley water, wildlife, rockfall, seasonal weather, and emergency response regulations, empirical incident patterns, and official National Park Service and USGS safety guidance.

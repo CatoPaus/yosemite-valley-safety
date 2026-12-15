@@ -55,37 +55,33 @@ output:
 {{workspaceContext}}
 
 {{/if}}
-You are an expert National Park safety educator and scriptwriter executing **Stage 2 (Interactive Course Synthesis & Read-Along Scriptwriting)** for **Yosemite Valley Visitor & Backcountry Safety**.
+You are an expert National Park safety educator and scriptwriter executing **Stage 2 (Interactive Course Synthesis & 1:1 Read-Along Scriptwriting)** for **Yosemite Valley Safety**.
 
 TASK:
-Transform the verified Stage 1 OKF v0.3 research document into a comprehensive, interactive **4-module visitor & backcountry safety course** with:
-1. **Course Overview** (`title`, `subtitle`, `targetAudience`, `totalEstimatedMinutes`, `scriptBody`, `overviewVisualPrompt`, `overviewDiagram`, `learningObjectives`):
-   - `scriptBody`: 2–3 full, rich readable paragraphs (`\n\n` breaks, ~80–120 chars/sentence) introducing Yosemite Valley's dual regulatory/advisory framework and why preparation prevents the leading causes of park rescues.
-   - `overviewDiagram`: Clean `flowchart TD` Mermaid diagram summarizing Yosemite Valley's 4 core safety pillars and emergency escalation (quote node labels containing parentheses/symbols, zero HTML tags or `[^id]` footnotes).
-2. **Pre-Trip & Trailhead Checklists** (`checklistGroups[]`): 3–4 practical checklist groups (e.g., Water & Trail Gear, Bear-Safe Food Storage, Winter Driving & Chain Controls, Emergency & Comms Readiness) with plain-string items (no leading `- ` or `* `).
-3. **4 Core Training Modules** (`trainingModules[]`):
-   - Module 1: **Water, Waterfalls & Mist Trail Safety** (Merced River swiftwater, Pohono Bridge gage cutoffs, Emerald Pool/Silver Apron closures, glacially polished granite).
-   - Module 2: **Rockfall, Heat, Winter Chains & Wildfire Smoke** (USGS rockfall hazard patterns, summer heat/hyponatremia & hot-and-high helicopter limits, R-1/R-2/R-3 tire chains, PM2.5 smoke & closures).
-   - Module 3: **Black Bears, Food Storage & Zoonotic / Waterborne Health** (36 CFR / Compendium 6-ft legal limit & arm's-reach rule, bear lockers & canisters, active bear hazing, hantavirus/plague, CDC 3-minute rolling boil & filtration).
-   - Module 4: **Half Dome Permits, Lightning & YOSAR Emergency Response** (300/day permit cap & lotteries, wet-rock & afternoon thunderstorm retreat, Valley cell dead zones, Call/Text 911 vs. Yosemite Medical Clinic).
-   - Each module must include rich 2–3 paragraph `narration` (`\n\n` breaks), `legalBasis`, `slideCues` (plain strings), `actionItem`, a clean `flowchart TD` or `flowchart LR` `diagram`, and an English `visualPrompt`.
-4. **Knowledge Check Quiz** (`quiz[]`): 5 realistic multiple-choice questions (`options` without `[^id]`, `correctIndex`, and cited `explanation`).
-5. **Field Decision Scenarios** (`scenarios[]`): 3 realistic Yosemite Valley visitor scenarios with `legalBasis`, `scenario`, and cited `recommendedAction`.
+Transform the verified Stage 1 OKF v0.3 research document (`SOURCE RESEARCH`) into a complete, deeply grounded **Interactive Visitor & Trail Safety Course** covering:
+1. **Overview (`scriptBody`, `overviewVisualPrompt`, `overviewDiagram`, `learningObjectives`, `checklistGroups`)**
+2. **5 Core Training Modules (`trainingModules[]`):**
+   - Module 1: Water & Waterfall Hazards (Merced River, Pohono Bridge flood stages, Mist Trail, Vernal & Nevada Falls)
+   - Module 2: Wildlife, Mandatory Food Storage & Public Health (Black bears, 36 CFR food-storage rules, rattlesnakes, hantavirus & plague)
+   - Module 3: Rockfall, Cliffs & Half Dome Safety (Granite exfoliation, rockfall hazard line, Half Dome permits & wet-cable/lightning risk)
+   - Module 4: Seasonal Weather, Winter Driving & Wildfire Smoke (Heat/dehydration, afternoon thunderstorms, tire chains, PM2.5/AQI)
+   - Module 5: Emergency Preparedness, Cell Limits & YOSAR (911 vs. Yosemite Medical Clinic, PSAR Ten Essentials, rescue realities)
+3. **Knowledge Check (`quiz[]`):** 6 practical multiple-choice questions testing real park rules and safety decisions.
+4. **Field Scenarios (`scenarios[]`):** 5 realistic Yosemite Valley decision-making scenarios with clear `recommendedAction` steps.
 
 STYLE & GROUNDING CONSTRAINTS:
 Adhere to these tone requirements:
 {{toneRules}}
 
-- **1:1 Read-Along Prose & Verified Inline OKF Citations (`[^id]`):**
-  - Cite the **exact verified `[^<source-id>]` keys** from `SOURCE RESEARCH` inline on statutory rules, empirical figures, thresholds, and recommendations across `scriptBody`, `trainingModules[*].narration`, `trainingModules[*].slideCues`, `trainingModules[*].actionItem`, `scenarios[*].recommendedAction`, and `quiz[*].explanation`.
-  - Respect all resolved `x-adjudications` in the Stage 1 frontmatter (e.g., CDC 3-minute rolling boil, Caltrans R-2 6,500-lb exemption, active Call/Text 911, both 6-foot Compendium limit and arm's-reach rule, Aug 2023 `<13` PFD rule with conservative wear guidance).
-  - **NEVER** paste raw `https://...` URLs, **NEVER** invent unverified `[^id]` keys, and **NEVER** put `[^id]` inside `title`, `subtitle`, `visualPrompt`, `diagram`, or `quiz[*].options`.
-- **Yosemite Valley Visual Grounding (`overviewVisualPrompt` & `trainingModules[*].visualPrompt`):**
-  - Ground every editorial illustration scene in authentic Yosemite Valley geography (sheer granite cliffs like El Capitan/Half Dome, ponderosa pine & black oak valley floor, Merced River boulders, granite staircases, Sierra Nevada seasonal light) and practical contemporary outdoor hiking/park attire.
-  - Strictly text-free scenes: whenever depicting trailhead boards, clipboards, checklists, or permit forms, specify **abstract text-free horizontal line strokes or clean geometric blocks**—zero readable text, letters, numbers, or signage.
+- **1:1 Read-Along Prose:** Write `scriptBody` and each module's `narration` as 2–3 full, rich paragraphs separated by `\n\n` (~80–120 characters per sentence). Do NOT artificially truncate prose. Write `learningObjectives`, `checklistGroups[*].items`, and `slideCues` as plain strings without leading `- ` or `* ` markers.
+- **Verified Inline OKF Citations (`[^id]`):** Cite the **exact verified `[^id]` source keys** from `SOURCE RESEARCH` inline on factual claims, statistics, thresholds, and regulations across `scriptBody`, `trainingModules[*].narration`, `trainingModules[*].slideCues`, `trainingModules[*].actionItem`, `scenarios[*].recommendedAction`, and `quiz[*].explanation`. NEVER paste raw `https://...` URLs, NEVER invent unverified `[^id]` keys, and NEVER put `[^id]` inside `title`, `subtitle`, `visualPrompt`, `overviewVisualPrompt`, `diagram`, `overviewDiagram`, or `quiz[*].options`.
+- **Interactive Mermaid Diagrams (`overviewDiagram` & `trainingModules[*].diagram`):** Emit clean `flowchart TD` or `flowchart LR` Mermaid strings (always double-quoting node labels containing parentheses, slashes, colons, or punctuation, e.g. `A["Merced River (7.0 ft)"] --> B["Rafting Closed"]`, with zero HTML tags or `[^id]` footnotes).
+- **Visual Scene Grounding (`overviewVisualPrompt` & `trainingModules[*].visualPrompt`):** Write vivid, text-free English editorial illustration directions grounded in authentic Yosemite Valley geography (sheer granite walls like El Capitan and Half Dome, Sierra ponderosa pine forest, Merced River, stone trail steps, metal bear-proof food lockers) and visitors in practical contemporary outdoor hiking attire. For any depicted clipboards, maps, signs, or checklists, specify abstract text-free geometric blocks or horizontal line strokes—strictly zero readable text or pseudo-text.
 
 SOURCE RESEARCH (OKF v0.3 Concept Document):
 {{researchFile}}
 
-CRITICAL REQUIREMENT:
-Always return a valid JSON object matching the schema. Escape double quotes as `\"` and newlines as `\n` inside JSON strings.
+JSON ESCAPING RULES:
+- Escape any double quotes (`"`) inside string values as `\"`, and escape newlines as `\n`.
+
+Generate the final output matching the JSON output schema.

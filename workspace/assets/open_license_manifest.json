@@ -1,19 +1,19 @@
 {
   "assets": [
     {
-      "file": "open_commons_overview_looking_down_yosemite_valley_california_06fac55c.jpg",
+      "file": "open_commons_overview_merced_river_yosemite_valley_85385798.jpg",
       "slots": [
         "overview"
       ],
       "license": "Public Domain",
-      "title": "Looking Down Yosemite Valley, California",
+      "title": "Merced River, Yosemite Valley",
       "author": "Albert Bierstadt",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Looking_Down_Yosemite-Valley.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bierstadt_Albert_Merced_River_Yosemite_Valley.jpg",
       "provider": "commons",
       "mimeType": "image/jpeg",
-      "bytes": 219814,
-      "sha256": "06fac55cbcacc300426025b93acc67a140349bad47e83d383fa6025e4d488735",
-      "retrievedAt": "2026-12-15T14:29:43.800Z"
+      "bytes": 350532,
+      "sha256": "853857983b284c2f4b1d0bd3235caf095f53d52637002d9692307b0521ed0986",
+      "retrievedAt": "2026-12-15T15:51:28.908Z"
     },
     {
       "file": "open_commons_module_01_8_the_vernal_fall_yosemite_valley_9027e573.jpg",
@@ -28,23 +28,39 @@
       "mimeType": "image/jpeg",
       "bytes": 370503,
       "sha256": "9027e5730b93d767019add8a707753d8998caaab29ca7caeb1458c868aac531e",
-      "retrievedAt": "2026-12-15T14:29:52.786Z"
+      "retrievedAt": "2026-12-15T15:51:31.249Z"
     },
     {
-      "file": "open_commons_module_04_01_yosemite_national_park_half_dome_96aabcae.jpg",
+      "file": "open_commons_module_03_cable_route_on_half_dome_4141578833_87be6ea3.jpg",
+      "slots": [
+        "module_03"
+      ],
+      "license": "CC-BY-2.0",
+      "title": "Cable Route on Half Dome (4141578833)",
+      "author": "Thatcher Clay",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cable_Route_on_Half_Dome_(4141578833).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "provider": "commons",
+      "mimeType": "image/jpeg",
+      "bytes": 241898,
+      "sha256": "87be6ea3441285c3705c60b01b7d5c380c6d1831d6f3b15830123235d6022a06",
+      "retrievedAt": "2026-12-15T15:51:40.787Z"
+    },
+    {
+      "file": "open_openverse_module_04_yosemite_s_winter_breath_847d547b.jpg",
       "slots": [
         "module_04"
       ],
-      "license": "CC-BY-3.0",
-      "title": "01-yosemite national park half-dome",
-      "author": "HjalmarGerbig",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:01-yosemite_national_park_half-dome.JPG",
-      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-      "provider": "commons",
+      "license": "PDM-1.0",
+      "title": "Yosemite's Winter Breath",
+      "author": "moonjazz",
+      "sourceUrl": "https://www.flickr.com/photos/8398907@N02/2169626606",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "provider": "openverse",
       "mimeType": "image/jpeg",
-      "bytes": 382434,
-      "sha256": "96aabcae138b2b11d63b3facf7c59c560b25ccff7aab6183625c358fd78da473",
-      "retrievedAt": "2026-12-15T14:30:11.457Z"
+      "bytes": 177213,
+      "sha256": "847d547b736dd1d740ba98775fa42a98e9a1972460cd02ef94efcb60dd2ed88a",
+      "retrievedAt": "2026-12-15T15:51:48.161Z"
     }
   ]
 }

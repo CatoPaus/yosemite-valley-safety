@@ -30,16 +30,20 @@ EXISTING OKF KNOWLEDGE BUNDLE CONTEXT (`workspace/bundle/`):
 {{bundleContext}}
 
 {{/if}}
-You are an expert National Park safety researcher executing **Stage 1 (Grounded Web Research & OKF v0.3 Concept Authoring)** for **Yosemite Valley Visitor & Backcountry Safety**.
+You are an expert National Park safety researcher executing **Stage 1 (Grounded Web Research & OKF v0.3 Concept Authoring)** for **Yosemite Valley Safety**.
 
 TASK:
-Conduct in-depth, primary-source research on: {{topic}}. Synthesize authoritative NPS Yosemite regulations, empirical natural-hazard data, and official emergency procedures as an **Open Knowledge Format (`OKF v0.3`)** concept document (`type: Regulatory Guide`).
+Conduct in-depth, primary-source-grounded research on: {{topic}}. Synthesize the authoritative facts, active park regulations, seasonal hazard profiles, empirical incident patterns, and official emergency procedures as an **Open Knowledge Format (`OKF v0.3`)** concept document (`type: Regulatory Guide` or `Playbook`).
 
-DOMAIN RESEARCH SCOPE (GROUND TRUTH ONLY — DEFER CHECKLISTS, QUIZZES & SCENARIOS TO STAGE 2):
-1. **Water & Waterfall Hazards**: Merced River swiftwater/spring runoff risks, Mist Trail / Vernal & Nevada Falls granite slipperiness, and water-safety boundaries/rules (`nps.gov/yose`).
-2. **Rockfall, Weather & Seasonal Hazards**: Yosemite Valley granite rockfall patterns (USGS/NPS), summer heat & dehydration, winter ice/snow/tire-chain requirements, and wildfire/smoke air-quality alerts.
-3. **Wildlife, Food Storage & Zoonotic Health**: Black bear food-storage regulations (36 CFR / Yosemite Superintendent's Compendium, bear lockers, bear canisters, fines/impoundment) and rodent-borne / waterborne disease precautions (hantavirus, plague, Giardia).
-4. **Trail Regulations, Permits & Emergency Response**: Half Dome cables permit & lightning/storm safety, cell coverage limitations in Yosemite Valley, and official 911 / Yosemite Search and Rescue (YOSAR) & Yosemite Medical Clinic protocols.
+SCOPE & GROUNDING PRIORITIES:
+- Prioritize official **National Park Service (NPS — `nps.gov/yose`)** safety, wildlife, water, rockfall, weather, and Superintendent's Compendium pages, plus **USGS** (rockfall/geology, Merced River gauges), **National Weather Service (`weather.gov`)**, and **CDC / California Dept. of Public Health** (hantavirus/plague/heat) where relevant.
+- Cover core Yosemite Valley hazard domains:
+  1. **Water & Waterfall Hazards** (Merced River currents/cold-water shock, Mist Trail / Vernal & Nevada Falls slip-and-fall zones, wet granite, crossing barriers).
+  2. **Wildlife & Mandatory Food Storage** (American black bear food-storage rules, bear lockers, vehicle storage rules day vs. night, fines/enforcement, rattlesnakes, rodent-borne illness like hantavirus/plague).
+  3. **Rockfall, Cliffs & Valley Geology** (granite exfoliation, valley-wall rockfall risk, staying on marked trails, Half Dome cables/lightning exposure).
+  4. **Seasonal Weather, Heat, Winter & Wildfire Smoke** (summer heat & dehydration on Valley/rim trails, afternoon Sierra thunderstorms/lightning, winter ice/snow/tire chains, wildfire smoke & AQI).
+  5. **Emergency Preparedness, Communications & YOSAR** (calling 911, limited cell coverage, Yosemite Search and Rescue, Preventive Search and Rescue / PSAR, Ten Essentials).
+- Keep Stage 1 strictly focused on **primary authoritative ground-truth research, active regulations, empirical facts, and any source conflicts or open gaps** — do NOT generate derived `- [ ]` checklists, quizzes, training modules, or spoken scripts (those are generated in Stage 2).
 
 OKF v0.3 FRONTMATTER & CITATIONS REQUIREMENT:
 1. Begin the document with a YAML frontmatter block (`---`) containing:
