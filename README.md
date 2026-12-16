@@ -3,9 +3,9 @@
 > ### 🌐 Live Interactive Deployment
 > - **🚀 Interactive A2UI v1.0 Studio (Visuals + Audio + Quizzes + 48 KB PDF Verifier):** [https://catopaus.github.io/yosemite-valley-safety/](https://catopaus.github.io/yosemite-valley-safety/)
 > - **🕸️ OKF v0.3 Compounding Provenance Graph:** [https://catopaus.github.io/yosemite-valley-safety/viz.html](https://catopaus.github.io/yosemite-valley-safety/viz.html)
-> - **🧬 Built Autonomously With:** [`CatoPaus/open-knowledge-studio`](https://github.com/CatoPaus/open-knowledge-studio) (`ICM` · `OKF v0.3` · `A2UI v1.0` · `0` runtime npm dependencies)
+> - **🧬 Built Autonomously With:** [`CatoPaus/open-knowledge-studio`](https://github.com/CatoPaus/open-knowledge-studio) (`ICM` · `OKF v0.3` · `A2UI v1.0` · `gemini-decision-2` · `0` runtime npm dependencies)
 
-Autonomous **OKF v0.3 + A2UI v1.0** federal regulations & wilderness safety studio for **Yosemite National Park** covering **`36 CFR` & Superintendent's Compendium mandates**, Merced River swiftwater thresholds (USGS Pohono Bridge gage & NOAA CNRFC), granite rockfall awareness, black bear food-storage law (`36 CFR § 2.10`), Half Dome cable-route permits & lightning safety, seasonal tire chains, and YOSAR emergency response. Grounded in **59 live-verified primary federal/state sources** (NPS, USGS, NOAA CNRFC) with **6 open-media-seeded (`Public Domain` / `PDM-1.0` / `CC-BY-2.0`) text-free `16:9` `1K` illustrations**, **11.3 minutes of dual-voice (`en-US`) studio narration**, **6 decision-tree Mermaid flowcharts**, and **4 in-Studio `48 KB` ISO 32000-1 PDF verifiers**.
+Autonomous **OKF v0.3 + A2UI v1.0** federal regulations & wilderness safety studio for **Yosemite National Park** covering **`36 CFR` & Superintendent's Compendium mandates**, Merced River swiftwater thresholds (USGS Pohono Bridge gage & NOAA CNRFC), granite rockfall awareness, black bear food-storage law (`36 CFR § 2.10`), Half Dome cable-route permits & lightning safety, seasonal tire chains, and YOSAR emergency response. Grounded in **52 live-verified primary federal/state sources** (NPS, USGS, NOAA CNRFC) with **6 open-media-seeded (`Public Domain` / `CC0-1.0` / `CC-BY`) text-free `16:9` `1K` illustrations**, **13.8 minutes of dual-voice (`en-US`) studio narration** (`gemini-decision-2` Audio QA verified), **6 decision-tree Mermaid flowcharts**, and **4 in-Studio `48 KB` ISO 32000-1 PDF verifiers**.
 
 ---
 ## Underlying Engine — Open Knowledge Studio (`ICM` · `OKF v0.3` · `A2UI v1.0`)
@@ -19,7 +19,7 @@ Autonomous **OKF v0.3 + A2UI v1.0** federal regulations & wilderness safety stud
 ```mermaid
 flowchart LR
   OD["Dual-Axis Open Data<br/>bundle/references/*.md"] --> S1["Stage 1: 01_research<br/>neon / carbon + Search"]
-  S1 --> GR["Turn-2 Gap Resolver<br/>decision-1 + system_input"]
+  S1 --> GR["Turn-2 Gap Resolver<br/>decision-2 + system_input"]
   GR --> INT["Intermission Studio<br/>cli:ping-pong + cli:verify"]
   INT --> S2["Stage 2: 02_script<br/>Sealed JSON Synthesis"]
   S2 --> S3["Stage 3: 03_visuals<br/>nano-banana-3 + Visual QA"]
@@ -169,7 +169,7 @@ All legacy text models (`gemini-2.5-*`, `gemini-3.5-pro/flash`, etc.) and deprec
 
 | Pipeline Stage / Runner | Model & Thinking Tier | `maxOutputTokens` | Context Window | Rationale |
 | :--- | :--- | :--- | :--- | :--- |
-| **System-1 Cognitive Router & QA** (`decisions.ts`) | `gemini-decision-2` (`noul`, `choice`, `score`) | `0` *(score-only)* | `262,144` | Zero-output-token compute-tier routing, `>6` reference ranking, Stage 1 gap-solvability scoring, provenance QA, Stage 3 visual scribble QA (`>= 0.65`), and Stage 4 dual-voice register assignment (`decision_trace.json`). |
+| **System-1 Cognitive Router & QA** (`decisions.ts`) | `gemini-decision-2` (`noul`, `choice`, `score`) | `0` *(score-only)* | `262,144` | Zero-output-token compute-tier routing, `>6` reference ranking, Stage 1 gap-solvability scoring, provenance QA, Stage 3 visual scribble QA (`>= 0.65`), and Stage 4 dual-voice register assignment (`decision_trace.json`, with `gemini-decision-1` fallback). |
 | **Stage 1: Grounded Research + Gap Resolver** (`prompts/01_research.md`) | `model: auto` (`minTier: standard` -> `gemini-4-neon` or `gemini-4-carbon` `HIGH`) | `65536` *(max streaming)* | `1,048,576` | Google Search grounding with verbatim citations + Turn-2 `system_input` (`previous_interaction_id`) public gap auto-resolution and on-the-fly non-English `_config/locale.json` synthesis (`gemini-4-hydrogen`). |
 | **Stage 2+: Structured Synthesis** (`prompts/02_script.md`) | `model: auto` (`minTier: light` -> `gemini-4-hydrogen` / `neon` / `carbon`) | `65536` *(max streaming)* | `1,048,576` | Matches reasoning tier to schema density (`MEDIUM` auto-cap for JSON synthesis), propagates resolved Intermission `x-okstudio-adjudications` & `check-later` verification items, and supports multi-turn `system_input` steering. |
 | **Multimodal Stages** (`03_visuals.md`, `04_audio.md`) | `gemini-nano-banana-3` (`16:9` visuals)<br>`gemini-3.8-flash-tts` + `/v1beta/voices` (`24 kHz` WAV) | N/A | `131,072` | Text/scribble-free editorial illustrations with `gemini-decision-2` multimodal QA + semantic dual-voice narration with `/v1beta/voices` persona locking (`voice_locks.json`) or pluggable `ttsProvider: "http"` Open-TTS. |

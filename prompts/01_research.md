@@ -30,20 +30,17 @@ EXISTING OKF KNOWLEDGE BUNDLE CONTEXT (`workspace/bundle/`):
 {{bundleContext}}
 
 {{/if}}
-You are an expert National Park safety researcher executing **Stage 1 (Grounded Web Research & OKF v0.3 Concept Authoring)** for **Yosemite Valley Safety**.
+You are an expert outdoor-safety researcher executing **Stage 1 (Grounded Web Research & OKF v0.3 Concept Authoring)** for **Yosemite Valley Visitor & Trail Safety**.
 
 TASK:
-Conduct in-depth, primary-source-grounded research on: {{topic}}. Synthesize the authoritative facts, active park regulations, seasonal hazard profiles, empirical incident patterns, and official emergency procedures as an **Open Knowledge Format (`OKF v0.3`)** concept document (`type: Regulatory Guide` or `Playbook`).
+Conduct in-depth, primary-source research on: {{topic}}. Synthesize authoritative ground-truth safety rules, empirical hazard data, incident patterns, and official National Park Service (`nps.gov/yose`), USGS, and NWS guidance as an **Open Knowledge Format (`OKF v0.3`)** concept document (`type: Playbook`).
 
-SCOPE & GROUNDING PRIORITIES:
-- Prioritize official **National Park Service (NPS — `nps.gov/yose`)** safety, wildlife, water, rockfall, weather, and Superintendent's Compendium pages, plus **USGS** (rockfall/geology, Merced River gauges), **National Weather Service (`weather.gov`)**, and **CDC / California Dept. of Public Health** (hantavirus/plague/heat) where relevant.
-- Cover core Yosemite Valley hazard domains:
-  1. **Water & Waterfall Hazards** (Merced River currents/cold-water shock, Mist Trail / Vernal & Nevada Falls slip-and-fall zones, wet granite, crossing barriers).
-  2. **Wildlife & Mandatory Food Storage** (American black bear food-storage rules, bear lockers, vehicle storage rules day vs. night, fines/enforcement, rattlesnakes, rodent-borne illness like hantavirus/plague).
-  3. **Rockfall, Cliffs & Valley Geology** (granite exfoliation, valley-wall rockfall risk, staying on marked trails, Half Dome cables/lightning exposure).
-  4. **Seasonal Weather, Heat, Winter & Wildfire Smoke** (summer heat & dehydration on Valley/rim trails, afternoon Sierra thunderstorms/lightning, winter ice/snow/tire chains, wildfire smoke & AQI).
-  5. **Emergency Preparedness, Communications & YOSAR** (calling 911, limited cell coverage, Yosemite Search and Rescue, Preventive Search and Rescue / PSAR, Ten Essentials).
-- Keep Stage 1 strictly focused on **primary authoritative ground-truth research, active regulations, empirical facts, and any source conflicts or open gaps** — do NOT generate derived `- [ ]` checklists, quizzes, training modules, or spoken scripts (those are generated in Stage 2).
+RESEARCH SCOPE (GROUND-TRUTH ONLY — DEFER CHECKLISTS, QUIZZES & SCRIPTS TO STAGE 2):
+1. **Water & Waterfall Hazards:** Merced River swiftwater/spring snowmelt drowning risks, Vernal Fall & Nevada Fall (Mist Trail) wet granite footing, staying behind railings, and water-temperature/hypothermia facts.
+2. **Wildlife & Bear Food-Storage Rules:** Official Yosemite black bear food-storage regulations (bear lockers, approved bear canisters, vehicle storage rules, fines/penalties, safe viewing distances) and rattlesnake/tick/hantavirus/plague advisories where officially documented.
+3. **Terrain, Rockfall & Alpine/Trail Hazards:** Yosemite Valley rockfall hazard zones (USGS/NPS), Half Dome cables permit & lightning/wet-granite risks, heat exhaustion/dehydration/hyponatremia on Valley trails, and winter ice/snow/chain-control hazards.
+4. **Emergency Response & YOSAR:** How to call for help in Yosemite Valley (911, limited cell service, satellite messengers/PLBs, Preventive Search and Rescue / PSAR, Yosemite Medical Clinic, and emergency preparedness facts).
+5. **Source Conflicts & Open Gaps:** Explicitly surface any discrepancies across official sources (e.g., seasonal dates, trail closure thresholds, or fee/fine figures) and flag any unverified real-time operational details for Intermission review.
 
 OKF v0.3 FRONTMATTER & CITATIONS REQUIREMENT:
 1. Begin the document with a YAML frontmatter block (`---`) containing:

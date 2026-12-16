@@ -7,4 +7,4 @@ license: Apache-2.0
 
 # Subdirectories
 
-* [research](research/index.md) - Authoritative, primary-source synthesis of Yosemite Valley water, wildlife, rockfall, seasonal weather, and emergency response regulations, empirical incident patterns, and official National Park Service and USGS safety guidance.
+* [research](research/index.md) - Authoritative ground-truth risk assessment, federal safety regulations, empirical hazard patterns, and emergency response protocols for Yosemite Valley visitors and trail users.
