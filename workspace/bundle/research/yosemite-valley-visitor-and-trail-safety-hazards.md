@@ -306,7 +306,7 @@ sources:
     title: CNRFC - Hydrology - Observed River/Reservoir Conditions - POHC1
     mime_type: text/html
     retrieved_at: 2026-12-15T15:48:55Z
-x-adjudications:
+x-okstudio-adjudications:
   - id: item-1-half-dome-round-trip-distance-and
     number: 1
     kind: open-gap
