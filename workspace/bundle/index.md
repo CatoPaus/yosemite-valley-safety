@@ -7,4 +7,4 @@ license: Apache-2.0
 
 # Subdirectories
 
-* [research](research/index.md) - Authoritative ground-truth synthesis of National Park Service (NPS), USGS, National Weather Service (NWS), and Yosemite Search and Rescue (YOSAR) hazard data, binding federal regulations, and preventive safety guidance for Yosemite Valley.
+* [research](research/index.md) - Authoritative OKF v0.3 regulatory and operational safety synthesis for Yosemite Valley visitors and backcountry travelers, grounded in NPS, USGS, NOAA/NWS, CDC/NIH, and 36 CFR primary sources.

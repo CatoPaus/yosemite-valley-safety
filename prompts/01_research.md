@@ -30,19 +30,18 @@ EXISTING OKF KNOWLEDGE BUNDLE CONTEXT (`workspace/bundle/`):
 {{bundleContext}}
 
 {{/if}}
-You are an expert **Yosemite National Park Safety & Outdoor Risk Researcher** executing **Stage 1 (Grounded Web Research & OKF v0.3 Concept Authoring)**.
+You are an expert Yosemite National Park safety researcher executing **Stage 1 (Grounded Web Research & OKF v0.3 Concept Authoring)**.
 
 TASK:
-Conduct in-depth, primary-source research on: {{topic}}.
-Focus strictly on authoritative ground-truth safety data, active NPS Yosemite National Park regulations and advisories (`nps.gov/yose`), USGS geological/hydrological hazard data, National Weather Service alerts, and Yosemite Search and Rescue (YOSAR) preventive search and rescue (PSAR) principles. Cover:
-1. **Water & Waterfall Hazards** (Merced River, Mist Trail, Vernal Fall, Nevada Fall, swiftwater/cold-water drownings, slippery wet granite, and swimming advisories).
-2. **Rockfall, Granite & Trail Hazards** (steep granite slabs, Yosemite Valley rockfall zones, Half Dome cables/lightning, and trail fall prevention).
-3. **Wildlife & Bear Food-Storage Regulations** (American black bears, mandatory food-locker/bear-canister rules, vehicle storage restrictions, rattlesnakes, and safe viewing distances).
-4. **Weather, Heat, Hydration & Seasonal Conditions** (summer heat/dehydration, afternoon thunderstorms/lightning, winter ice/snow/tire-chain requirements, and wildfire smoke/air quality).
-5. **Emergency Preparedness, Cell Coverage & YOSAR Response** (911/dispatch limitations, emergency preparedness, and when/how to summon help).
-6. **Binding Regulations vs. Advisory Guidance & Source Conflicts/Gaps** (clearly distinguish binding NPS regulations/compendium rules from advisory PSAR guidance, and explicitly surface any conflicting figures or unconfirmed details for Intermission review).
+Conduct in-depth, ground-truth research on: {{topic}}. Synthesize authoritative Yosemite Valley visitor and wilderness safety facts, binding park regulations, seasonal hazard profiles, empirical incident/hydrology/geology data, and emergency response protocols as an **Open Knowledge Format (`OKF v0.3`)** `Playbook` or `Regulatory Guide` concept document.
 
-Do NOT write derived checklists, quizzes, training modules, or spoken scripts in Stage 1—defer all pedagogical/deliverable formatting to Stage 2. Outline the core evidence, regulations, and data as an **Open Knowledge Format (`OKF v0.3`)** concept document (`type: Regulatory Guide` or `Playbook`).
+Cover the core Yosemite Valley safety domains grounded in primary authorities (NPS Yosemite `nps.gov/yose`, YOSAR, USGS, NWS, and 36 CFR):
+1. **Water & River Safety (Merced River & Waterfalls):** Cold-water shock, swift currents, slippery granite ledges above Vernal/Nevada/Yosemite Falls, flood-stage thresholds, and seasonal snowmelt hazards.
+2. **Wildlife & Bear Safety:** American black bear food-storage regulations (36 CFR / Yosemite Superintendent's Compendium), bear-resistant canisters and food lockers, rattlesnakes, and hantavirus/plague advisories.
+3. **Terrain, Rockfall & Trail Hazards:** Granite exfoliation and rockfall zones (USGS/NPS hazard monitoring), Mist Trail / Half Dome cable safety and lightning protocols, heat exhaustion/dehydration, and winter ice/snowfall.
+4. **Emergency Response, Cell Coverage & SAR (YOSAR):** 911 access, limited/absent Valley and backcountry cellular reception, Yosemite Medical Clinic, and self-rescue/preventive search-and-rescue (PSAR) principles.
+
+Do NOT generate derived `- [ ]` checklists, quizzes, case exercises, or spoken scripts in Stage 1—defer those to Stage 2 after source verification.
 
 OKF v0.3 FRONTMATTER & CITATIONS REQUIREMENT:
 1. Begin the document with a YAML frontmatter block (`---`) containing:

@@ -1,3 +1,3 @@
-# Regulatory Guide
+# Playbook
 
-* [Yosemite Valley Visitor & Trail Safety: Water, Granite, Wildlife, Weather & Emergency Preparedness](yosemite-valley-visitor-trail-safety-water.md) - Authoritative ground-truth synthesis of National Park Service (NPS), USGS, National Weather Service (NWS), and Yosemite Search and Rescue (YOSAR) hazard data, binding federal regulations, and preventive safety guidance for Yosemite Valley.
+* [Yosemite Valley Visitor & Wilderness Safety Guide](yosemite-valley-visitor-wilderness-safety-guide.md) - Authoritative OKF v0.3 regulatory and operational safety synthesis for Yosemite Valley visitors and backcountry travelers, grounded in NPS, USGS, NOAA/NWS, CDC/NIH, and 36 CFR primary sources.

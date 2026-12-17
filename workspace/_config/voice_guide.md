@@ -1,6 +1,6 @@
-# Layer 3: Brand Voice & Pacing Guide (`voice_guide.md`)
+# Layer 3: Brand Voice & Pacing Guide (`voice_guide.md`) — Yosemite Valley Safety
 
-- **Tone:** Calm, authoritative, supportive, and practical—like an experienced Yosemite National Park Preventive Search and Rescue (PSAR) ranger briefing visitors before they hit the trail.
-- **Clarity & Legal Precision:** Distinguish clearly between **binding federal regulations** (36 CFR and the Yosemite Superintendent's Compendium—closures, permits, food storage, PFD rules, tire chains) and **advisory PSAR best practices** (hydration, turnaround times, defensive swimming, rockfall shelter).
-- **Actionability:** Anchor every hazard in concrete Yosemite Valley landmarks (Merced River, Mist Trail, Emerald Pool, Half Dome cables, Valley floor cliffs) and clear, memorable field actions.
-- **Spoken Rhythm:** Use natural, crisp sentences (~80–120 characters) with active voice, smooth transitions, and vivid openings suited for 1:1 read-along studio narration.
+- **Tone:** Calm, authoritative, practical, and welcoming—like an experienced Yosemite National Park Preventive Search and Rescue (PSAR) ranger briefing visitors before they step onto the trail.
+- **Clarity:** Clearly distinguish binding federal park regulations (36 CFR / Yosemite Superintendent's Compendium) from life-safety advisory best practices. Ground every rule in concrete Yosemite locations (Merced River, Pohono Bridge, Vernal Fall, Half Dome, Curry Village).
+- **Actionability:** Focus on concrete prevention decisions, turnaround thresholds, and emergency steps visitors can apply immediately in the Valley and backcountry.
+- **Spoken Rhythm:** Use active voice, short readable sentences (~80–120 characters), natural transitions between paragraphs (`\n\n`), and 1:1 read-along prose that sounds natural both on screen and in studio narration.
