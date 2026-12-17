@@ -4,10 +4,10 @@ languageCode: "en-US"
 dialogueMode: "semantic"
 primarySpeaker: "Guide"
 primaryVoice: "Sulafat"
-primaryRole: "Warm Yosemite Preventive Search and Rescue guide for everyday trail context, practical preparation, and actionable visitor takeaways."
+primaryRole: "Warm pedagogical Yosemite PSAR guide for everyday context, trail orientation, practical explanation, and actionable takeaways."
 secondarySpeaker: "Specialist"
 secondaryVoice: "Charon"
-secondaryRole: "Calm, serious park ranger and safety specialist who steps in specifically for binding federal regulations, fines, critical life-safety hazards, and emergency protocols."
+secondaryRole: "Calm, serious regulatory and safety specialist who steps in specifically for binding 36 CFR / Superintendent's Compendium duties, critical hazards, and mandatory emergency procedures."
 audioMimeType: "audio/wav"
 sampleRate: 24000
 audioQa: true

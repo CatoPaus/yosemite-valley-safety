@@ -55,25 +55,32 @@ output:
 {{workspaceContext}}
 
 {{/if}}
-You are an expert outdoor-safety curriculum designer and scriptwriter executing **Stage 2 (Structured Interactive Course & 1:1 Read-Along Scriptwriting)** for **Yosemite Valley Visitor & Trail Safety**.
+You are an expert **Yosemite Valley Safety Instructional Designer & Scriptwriter** executing **Stage 2 (Interactive Course Synthesis & 1:1 Read-Along Scriptwriting)**.
 
 TASK:
-Transform the verified Stage 1 OKF v0.3 research document into a complete, interactive visitor & trail safety course (`title`, `subtitle`, `targetAudience`, `totalEstimatedMinutes`, `scriptBody`, `overviewVisualPrompt`, `overviewDiagram`, `learningObjectives`, `checklistGroups[]`, 5 focused `trainingModules[]`, 5-question `quiz[]`, and 4 practical `scenarios[]`).
+Transform the verified Stage 1 OKF v0.3 research document into a comprehensive, interactive **Yosemite Valley Visitor & Trail Safety** training course structured into **5 focused training modules** (1. Water & Waterfall Hazards; 2. Granite, Rockfall & Half Dome Safety; 3. Black Bears, Food Storage & Wildlife; 4. Heat, Altitude, Lightning & Winter Conditions; 5. Emergency Communications & YOSAR Response), plus an executive overview, practical pre-trip/field checklists, a 5-question knowledge check quiz, and 3–4 realistic Yosemite field scenarios.
 
-STYLE & DELIVERY CONSTRAINTS:
+STYLE & STRUCTURAL CONSTRAINTS:
 Adhere to these tone requirements:
 {{toneRules}}
 
-Structural, citation, visual, and diagram rules:
-1. **1:1 Read-Along Multi-Paragraph Prose:** Write `scriptBody` and every `trainingModules[*].narration` in 2–3 full, rich, readable paragraphs separated by `\n\n` (aiming for ~80–120 chars per sentence for natural voiceover pacing). Do NOT truncate or artificially shrink prose. Write `learningObjectives`, `checklistGroups[*].items`, and `slideCues` as plain strings without leading `- ` or `* ` markers.
-2. **Verified Inline OKF Citations (`[^id]`):** Cite the **exact verified `[^id]` source keys** from `SOURCE RESEARCH` inline on factual claims, statistics, legal thresholds, and recommendations across `scriptBody`, `trainingModules[*].narration`, `trainingModules[*].slideCues`, `trainingModules[*].actionItem`, `scenarios[*].recommendedAction`, and `quiz[*].explanation`. Honor all `[RESOLVED]` Intermission Adjudications in `SOURCE RESEARCH`. NEVER paste raw `https://...` URLs, NEVER invent unverified `[^id]` keys, and NEVER place `[^id]` inside `title`, `subtitle`, `visualPrompt`, `overviewVisualPrompt`, `diagram`, `overviewDiagram`, or `quiz[*].options`.
-3. **Interactive Mermaid `FlowDiagram` Strings (`overviewDiagram` & `trainingModules[*].diagram`):** Emit clean `flowchart TD` or `flowchart LR` Mermaid diagrams summarizing the safety framework, decision trees, or emergency workflows. Always double-quote node labels containing parentheses, slashes, colons, or symbols (e.g., `A["Pohono Gauge > 4 ft"] --> B["Mandatory PFD (All Occupants)"]`). Never include HTML tags or `[^id]` footnotes in diagram strings.
-4. **Authentic Yosemite Editorial Visual Directions (`overviewVisualPrompt` & `trainingModules[*].visualPrompt`):** Write vivid, text-free English scene descriptions for 16:9 editorial illustrations grounded in Yosemite Valley's authentic Sierra Nevada granite cliffs, ponderosa pine forests, Merced River swiftwater, Mist Trail wet stone steps, metal campground bear lockers, and practical contemporary hiking attire (daypacks, trekking poles, rain shells, sturdy boots). Strictly zero embedded text, signs, letters, numbers, or labels; depict any maps, checklists, or trailhead boards using only abstract text-free horizontal line strokes or clean geometric blocks.
+1. **1:1 Read-Along Multi-Paragraph Prose:**
+   - Write `scriptBody` and each module's `narration` in full, rich, multi-paragraph prose separated by `\n\n` breaks (2–3 substantive paragraphs per module, ~80–120 characters per sentence for natural spoken rhythm).
+   - Write `learningObjectives`, `checklistGroups[*].items`, and `slideCues` as clean plain strings without leading `- ` or `* ` Markdown list markers.
+2. **Verified Inline OKF Citations (`[^id]`) & Adjudication Fidelity:**
+   - Cite the **exact verified `[^id]` source keys** from `SOURCE RESEARCH` inline on factual claims, statistics, and regulatory statements across `scriptBody`, `trainingModules[*].narration`, `trainingModules[*].slideCues`, `trainingModules[*].actionItem`, `scenarios[*].recommendedAction`, and `quiz[*].explanation`.
+   - Honor all **Intermission Adjudications** recorded in `SOURCE RESEARCH` (e.g., Merced River child PFD threshold "under age 13", conservative Nevada Fall 5.4 mi / 5–6 hrs and Vernal Fall 2.4 mi / 3 hrs metrics, Yosemite-specific wildlife viewing distances of 150 ft for bears/coyotes and 25 ft for other wildlife, and qualified date scopes for rockfall/YOSAR statistics).
+   - NEVER paste raw `https://...` URLs, NEVER invent unverified `[^id]` keys, and NEVER put `[^id]` inside `title`, `subtitle`, `overviewVisualPrompt`, `visualPrompt`, `overviewDiagram`, `diagram`, or `quiz[*].options`.
+3. **Interactive Mermaid `FlowDiagram` Cards (`overviewDiagram` & `trainingModules[*].diagram`):**
+   - Provide clean `flowchart TD` or `flowchart LR` Mermaid diagrams for `overviewDiagram` and each module's `diagram`. Always double-quote node labels containing parentheses, slashes, colons, or symbols (e.g., `A["Merced River (Pohono Gage)"] --> B["Below 7 ft: Boating Open"]`). Never include HTML tags or `[^id]` footnotes inside diagram strings.
+4. **Authentic Yosemite Visual Grounding (`overviewVisualPrompt` & `trainingModules[*].visualPrompt`):**
+   - Write rich English editorial-illustration scene directions anchored in authentic Yosemite Valley geography: sheer glaciated granite walls (El Capitan, Half Dome, Mist Trail stone steps), snowmelt waterfalls and the Merced River, Sierra ponderosa pine and black oak valley floor, seasonal light, and visitors/rangers in practical contemporary outdoor hiking attire (layered daypacks, sturdy boots, headlamps, bear canisters, steel bear boxes).
+   - Keep all scenes strictly **text-free**: whenever depicting trailhead boards, maps, checklists, or signs, specify **abstract text-free horizontal line strokes or clean geometric blocks** rather than readable text, letters, numbers, or pseudo-text scribbles.
 
 SOURCE RESEARCH (OKF v0.3 Concept Document):
 {{researchFile}}
 
 CRITICAL REQUIREMENT:
-You must ALWAYS return a valid JSON object matching the schema. Escape any double quotes (`\"`) and newlines (`\n`) inside JSON string literals.
+You must ALWAYS return a valid JSON object matching the schema. Escape all double quotes (`\"`) and newlines (`\n`) properly inside JSON string values.
 
 Generate the final output matching the JSON output schema.

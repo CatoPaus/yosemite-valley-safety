@@ -1,20 +1,20 @@
 {
   "assets": [
     {
-      "file": "open_openverse_overview_yosemite_valley_merced_river_cathedral_8f450bfe.webp",
+      "file": "open_commons_overview_the_nose_el_capitan_yosemite_01f64971.jpg",
       "slots": [
         "overview"
       ],
-      "license": "CC0-1.0",
-      "title": "Yosemite Valley: Merced River, Cathedral",
-      "author": "thegetty",
-      "sourceUrl": "https://www.rawpixel.com/image/14273760/image-plant-tree-art",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "provider": "openverse",
-      "mimeType": "image/webp",
-      "bytes": 357412,
-      "sha256": "8f450bfee0e0b5944bf530be57be9efd2bc552c4a4c893638ed39393c012e8a7",
-      "retrievedAt": "2026-12-16T09:47:17.319Z"
+      "license": "CC-BY-2.0",
+      "title": "The Nose El Capitan Yosemite",
+      "author": "Roy Luck",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Nose_El_Capitan_Yosemite.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "provider": "commons",
+      "mimeType": "image/jpeg",
+      "bytes": 246987,
+      "sha256": "01f649719b1668468d8f08f93f609af7e6f31a294b50188d7fe03a7d71508e80",
+      "retrievedAt": "2026-12-17T06:10:36.104Z"
     },
     {
       "file": "open_commons_module_01_8_the_vernal_fall_yosemite_valley_9027e573.jpg",
@@ -29,39 +29,39 @@
       "mimeType": "image/jpeg",
       "bytes": 370503,
       "sha256": "9027e5730b93d767019add8a707753d8998caaab29ca7caeb1458c868aac531e",
-      "retrievedAt": "2026-12-16T09:47:19.576Z"
+      "retrievedAt": "2026-12-17T06:10:40.318Z"
     },
     {
-      "file": "open_commons_module_03_01_yosemite_national_park_half_dome_96aabcae.jpg",
+      "file": "open_commons_module_02_cable_route_on_half_dome_4141578833_87be6ea3.jpg",
       "slots": [
-        "module_03"
+        "module_02"
       ],
-      "license": "CC-BY-3.0",
-      "title": "01-yosemite national park half-dome",
-      "author": "HjalmarGerbig",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:01-yosemite_national_park_half-dome.JPG",
-      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "license": "CC-BY-2.0",
+      "title": "Cable Route on Half Dome (4141578833)",
+      "author": "Thatcher Clay",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cable_Route_on_Half_Dome_(4141578833).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "provider": "commons",
       "mimeType": "image/jpeg",
-      "bytes": 382434,
-      "sha256": "96aabcae138b2b11d63b3facf7c59c560b25ccff7aab6183625c358fd78da473",
-      "retrievedAt": "2026-12-16T09:47:38.813Z"
+      "bytes": 241898,
+      "sha256": "87be6ea3441285c3705c60b01b7d5c380c6d1831d6f3b15830123235d6022a06",
+      "retrievedAt": "2026-12-17T06:10:44.082Z"
     },
     {
-      "file": "open_openverse_module_04_tunnel_view_yosemite_on_a_snowy_morning_ba4a4519.jpg",
+      "file": "open_commons_module_04_08232_yosemite_1906_royal_arches_and_half_do_300bcf01.jpg",
       "slots": [
         "module_04"
       ],
-      "license": "CC-BY-2.0",
-      "title": "Tunnel View, Yosemite, on a snowy morning",
-      "author": "rjshade",
-      "sourceUrl": "https://www.flickr.com/photos/89466603@N00/13554962825",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-      "provider": "openverse",
+      "license": "CC0-1.0",
+      "title": "08232-Yosemite-1906-Royal Arches and Half Dome-Brück & Sohn Kunstverlag",
+      "author": "Brück & Sohn Kunstverlag Meißen",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:08232-Yosemite-1906-Royal_Arches_and_Half_Dome-Br%C3%BCck_%26_Sohn_Kunstverlag.jpg",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "provider": "commons",
       "mimeType": "image/jpeg",
-      "bytes": 217085,
-      "sha256": "ba4a4519d637f75ba548ed81a48e4428cce6f182d8b7d0e8278d5012d5ee6cac",
-      "retrievedAt": "2026-12-16T09:47:41.595Z"
+      "bytes": 535391,
+      "sha256": "300bcf013e76b1785e8078950eb46577b69ba140114de76407f1f7db9e9d7589",
+      "retrievedAt": "2026-12-17T06:11:16.535Z"
     }
   ]
 }

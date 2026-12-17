@@ -1,3 +1,3 @@
-# Playbook
+# Regulatory Guide
 
-* [Yosemite Valley Visitor and Trail Safety Guide](yosemite-valley-visitor-and-trail-safety-guide.md) - Authoritative ground-truth risk assessment, federal safety regulations, empirical hazard patterns, and emergency response protocols for Yosemite Valley visitors and trail users.
+* [Yosemite Valley Visitor & Trail Safety: Water, Granite, Wildlife, Weather & Emergency Preparedness](yosemite-valley-visitor-trail-safety-water.md) - Authoritative ground-truth synthesis of National Park Service (NPS), USGS, National Weather Service (NWS), and Yosemite Search and Rescue (YOSAR) hazard data, binding federal regulations, and preventive safety guidance for Yosemite Valley.

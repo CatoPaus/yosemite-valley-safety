@@ -7,4 +7,4 @@ license: Apache-2.0
 
 # Subdirectories
 
-* [research](research/index.md) - Authoritative ground-truth risk assessment, federal safety regulations, empirical hazard patterns, and emergency response protocols for Yosemite Valley visitors and trail users.
+* [research](research/index.md) - Authoritative ground-truth synthesis of National Park Service (NPS), USGS, National Weather Service (NWS), and Yosemite Search and Rescue (YOSAR) hazard data, binding federal regulations, and preventive safety guidance for Yosemite Valley.

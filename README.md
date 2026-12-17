@@ -5,7 +5,7 @@
 > - **🕸️ OKF v0.3 Compounding Provenance Graph:** [https://catopaus.github.io/yosemite-valley-safety/viz.html](https://catopaus.github.io/yosemite-valley-safety/viz.html)
 > - **🧬 Built Autonomously With:** [`CatoPaus/open-knowledge-studio`](https://github.com/CatoPaus/open-knowledge-studio) (`ICM` · `OKF v0.3` · `A2UI v1.0` · `gemini-decision-2` · `0` runtime npm dependencies)
 
-Autonomous **OKF v0.3 + A2UI v1.0** federal regulations & wilderness safety studio for **Yosemite National Park** covering **`36 CFR` & Superintendent's Compendium mandates**, Merced River swiftwater thresholds (USGS Pohono Bridge gage & NOAA CNRFC), granite rockfall awareness, black bear food-storage law (`36 CFR § 2.10`), Half Dome cable-route permits & lightning safety, seasonal tire chains, and YOSAR emergency response. Grounded in **52 live-verified primary federal/state sources** (NPS, USGS, NOAA CNRFC) with **6 open-media-seeded (`Public Domain` / `CC0-1.0` / `CC-BY`) text-free `16:9` `1K` illustrations**, **13.8 minutes of dual-voice (`en-US`) studio narration** (`gemini-decision-2` Audio QA verified), **6 decision-tree Mermaid flowcharts**, and **4 in-Studio `48 KB` ISO 32000-1 PDF verifiers**.
+Autonomous **OKF v0.3 + A2UI v1.0** federal regulations & wilderness safety studio for **Yosemite National Park** covering **`36 CFR` & Superintendent's Compendium mandates**, Merced River swiftwater thresholds, granite rockfall awareness, black bear food-storage law (`36 CFR § 2.10`), Half Dome cable-route permits & lightning safety, seasonal tire chains, and YOSAR emergency response.
 
 ---
 ## Underlying Engine — Open Knowledge Studio (`ICM` · `OKF v0.3` · `A2UI v1.0`)

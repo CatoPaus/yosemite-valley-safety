@@ -1,6 +1,6 @@
 # Layer 1: Workspace Route Context (`CONTEXT.md`)
 
-This workspace executes a four-stage sequential **100% Pure Interpretable Context Methodology (ICM)** pipeline for **Yosemite Valley Visitor & Trail Safety** integrated with the **Open Knowledge Format (`OKF v0.3` — `SPEC.md`)** and **A2UI v1.0**, where each stage communicates strictly through explicit filesystem artifacts on disk and compounds domain knowledge in `workspace/bundle/`:
+This workspace executes a four-stage sequential **100% Pure Interpretable Context Methodology (ICM)** pipeline integrated with the **Open Knowledge Format (`OKF v0.3` — `SPEC.md`)** and **A2UI v1.0** for **Yosemite Valley Visitor & Backcountry Safety**, where each stage communicates strictly through explicit filesystem artifacts on disk and compounds domain knowledge in `workspace/bundle/`:
 
 1. **Stage 1 — Grounded Web Research & OKF v0.3 Concept Authoring (`stages/01_research`)**
    - **Model & Thinking**: `model: auto` (`minTier: standard` -> routed dynamically via `gemini-decision-2` between `gemini-4-neon` and `gemini-4-carbon`, `maxOutputTokens: 65536`) with Google Search grounding enabled via the Google AI Interactions API.
