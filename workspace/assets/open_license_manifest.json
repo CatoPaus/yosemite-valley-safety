@@ -14,38 +14,38 @@
       "mimeType": "image/webp",
       "bytes": 357412,
       "sha256": "8f450bfee0e0b5944bf530be57be9efd2bc552c4a4c893638ed39393c012e8a7",
-      "retrievedAt": "2026-12-17T09:41:56.869Z"
+      "retrievedAt": "2026-12-18T06:52:55.836Z"
     },
     {
-      "file": "open_commons_module_01_pohono_bridge_spanning_merced_river_on_yosem_121ec9ad.jpg",
+      "file": "open_commons_module_01_8_the_vernal_fall_yosemite_valley_9027e573.jpg",
       "slots": [
         "module_01"
       ],
       "license": "Public Domain",
-      "title": "Pohono Bridge, Spanning Merced River on Yosemite Valley Road, Yosemite Village, Mariposa County, CA",
-      "author": "Grogan, Brian C.",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pohono_Bridge,_Spanning_Merced_River_on_Yosemite_Valley_Road,_Yosemite_Village,_Mariposa_County,_CA_HAER_CAL,22-YOSEM,14-9_(CT).tif",
+      "title": "8. The vernal fall, Yosemite valley",
+      "author": "Carleton Watkins",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:8._The_vernal_fall,_Yosemite_valley.jpg",
       "provider": "commons",
       "mimeType": "image/jpeg",
-      "bytes": 364331,
-      "sha256": "121ec9adaedface93d608ff21113e313b176dcb04466fc188eb818df9dc65bd0",
-      "retrievedAt": "2026-12-17T09:42:01.403Z"
+      "bytes": 370503,
+      "sha256": "9027e5730b93d767019add8a707753d8998caaab29ca7caeb1458c868aac531e",
+      "retrievedAt": "2026-12-18T06:52:58.903Z"
     },
     {
-      "file": "open_commons_module_03_01_yosemite_national_park_half_dome_96aabcae.jpg",
+      "file": "open_commons_module_03_cable_route_on_half_dome_4141578833_87be6ea3.jpg",
       "slots": [
         "module_03"
       ],
-      "license": "CC-BY-3.0",
-      "title": "01-yosemite national park half-dome",
-      "author": "HjalmarGerbig",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:01-yosemite_national_park_half-dome.JPG",
-      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "license": "CC-BY-2.0",
+      "title": "Cable Route on Half Dome (4141578833)",
+      "author": "Thatcher Clay",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cable_Route_on_Half_Dome_(4141578833).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "provider": "commons",
       "mimeType": "image/jpeg",
-      "bytes": 382434,
-      "sha256": "96aabcae138b2b11d63b3facf7c59c560b25ccff7aab6183625c358fd78da473",
-      "retrievedAt": "2026-12-17T09:42:23.079Z"
+      "bytes": 241898,
+      "sha256": "87be6ea3441285c3705c60b01b7d5c380c6d1831d6f3b15830123235d6022a06",
+      "retrievedAt": "2026-12-18T06:53:19.185Z"
     }
   ]
 }

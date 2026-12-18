@@ -7,4 +7,4 @@ license: Apache-2.0
 
 # Subdirectories
 
-* [research](research/index.md) - Authoritative OKF v0.3 regulatory and operational safety synthesis for Yosemite Valley visitors and backcountry travelers, grounded in NPS, USGS, NOAA/NWS, CDC/NIH, and 36 CFR primary sources.
+* [research](research/index.md) - Authoritative National Park Service, USGS, and NOAA/NWS ground-truth safety playbook covering water hazards, bear and wildlife regulations, rockfall and trail risks, environmental and winter hazards, emergency response realities, and evidence gaps for Yosemite Valley and adjacent high-traffic corridors.
