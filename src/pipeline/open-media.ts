@@ -903,11 +903,7 @@ async function planRunOpenMediaSlotQueries(
   const skippedAbstractSlots: string[] = [];
   let physicalSlots: RunVisualSlotDescriptor[] = [];
 
-  if (
-    hasLiveKey &&
-    stack &&
-    (stack.decisionProvider === 'google' || stack.decisionProvider === 'openai')
-  ) {
+  if (hasLiveKey && stack && stack.decisionProvider === 'google') {
     try {
       const questions: Record<string, DecisionQuestionSpec> = {};
       for (const s of slots) {
@@ -1245,8 +1241,7 @@ export async function harvestOpenLicensedMedia(
     try {
       const stack = resolveOksModelStack({ workspaceRoot: workspaceAbs });
       canRunVisualDecisionQa =
-        Boolean(getApiKey()) &&
-        (stack.decisionProvider === 'google' || stack.decisionProvider === 'openai');
+        Boolean(getApiKey()) && stack.decisionProvider === 'google';
     } catch {
       canRunVisualDecisionQa = false;
     }

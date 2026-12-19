@@ -4,7 +4,7 @@ import * as path from 'path';
 import * as zlib from 'zlib';
 
 import { decodeHtmlEntities, extractHtmlModifiedFromSnippet, extractPdfModifiedFromLatin1, parseHttpLastModified, parseValidIsoTimestamp } from './timestamps.js';
-import { type OKFDocument, type OKFSource, RESERVED_OKF_FILENAMES, parseOkfDocument, stripFootnoteFromMarkdownFence, transliterateNordicAscii, truncateSlugAtWordBoundary, withProtectedMarkdownFences } from './document.js';
+import { type OKFDocument, type OKFSource, isReservedOrRoutingBundleMarkdown, parseOkfDocument, stripFootnoteFromMarkdownFence, transliterateNordicAscii, truncateSlugAtWordBoundary, withProtectedMarkdownFences } from './document.js';
 
 export function extractHtmlTitleFromSnippet(htmlSnippet: string): string | undefined {
   if (!htmlSnippet || typeof htmlSnippet !== 'string') return undefined;
@@ -892,7 +892,7 @@ export function collectExistingBundleSources(bundleRoot: string): OKFSource[] {
       } else if (
         entry.isFile() &&
         entry.name.endsWith('.md') &&
-        !RESERVED_OKF_FILENAMES.has(entry.name)
+        !isReservedOrRoutingBundleMarkdown(entry.name)
       ) {
         try {
           const doc = parseOkfDocument(fs.readFileSync(full, 'utf-8'));

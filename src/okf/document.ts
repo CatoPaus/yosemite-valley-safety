@@ -80,6 +80,16 @@ export interface OKFDocument {
 }
 
 export const RESERVED_OKF_FILENAMES = new Set(['index.md', 'log.md']);
+export const PORTABLE_BUNDLE_ROUTING_FILENAMES = new Set(['CONTEXT.md']);
+
+export function isReservedOrRoutingBundleMarkdown(fileName: string): boolean {
+  const base = String(fileName || '').trim();
+  return (
+    RESERVED_OKF_FILENAMES.has(base) ||
+    PORTABLE_BUNDLE_ROUTING_FILENAMES.has(base) ||
+    base.toLowerCase() === 'context.md'
+  );
+}
 
 const PREFERRED_OKF_KEY_ORDER = [
   'okf_version',

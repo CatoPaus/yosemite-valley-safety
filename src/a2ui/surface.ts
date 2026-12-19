@@ -2661,6 +2661,11 @@ ${A2UI_STUDIO_JS}
       }
     );
     fs.writeFileSync(bundleHtmlPath, bundleHtml, 'utf-8');
+    try {
+      regenerateBundleIndexes(bundleRoot);
+    } catch {
+      // Best-effort portable bundle index refresh after mirroring bundle/a2ui.html
+    }
   }
 
   const artifactSynced = syncA2uiToArtifactDir({

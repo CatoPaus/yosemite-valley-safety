@@ -4,8 +4,8 @@ import * as os from 'os';
 import { execFileSync, spawnSync } from 'child_process';
 import { fileURLToPath } from 'url';
 
-import { DECISIONS_API_URL, DEFAULT_EN_UI_LOCALE, DEFAULT_ICM_LOCALE, DEFAULT_LOCKED_VOICE_VERBATIM_STYLE, DEFAULT_WAV_TRAILING_SILENCE_MS, FLASH_TTS_TERMINAL_PAUSE_TAG, GEMINI_4_CARBON_MODEL, GEMINI_4_HYDROGEN_MODEL, GEMINI_4_NEON_MODEL, GEMINI_DECISION_FALLBACK_MODEL, GEMINI_DECISION_MODEL, GEMINI_FLASH_TTS_MODEL, GEMINI_NANO_BANANA_MODEL, INTERACTIONS_API_URL, type IcmLocalePack, MAX_TTS_CHARS_PER_CALL, VOICES_API_URL, buildGoogleDecisionsRequestBody, buildInteractionInputSteps, buildJevDecisionsRequestBody, buildOpenAiDecisionsRequestBody, buildTtsSegmentAudioQaSpec, buildVoiceLockQaSpec, clampThinkingLevelForModel, computeEffectiveTtsSpokenLength, computeVoiceLockFingerprint, condenseVoiceDesignPromptForRetry, createPromptedVoice, deleteStoredVoice, detectAbruptWavSpeechCutoff, detectMediaMimeAndExtension, ensureFlashTtsTerminalPauseTag, ensureWavTrailingSilence, ensureWorkspaceLockedVoice, evaluateDecisions, evaluateTtsSegmentAudioQaAnswers, evaluateVoiceLockQaAnswers, generateFlashTtsAudioInteraction, getPrebuiltStudioVoiceProfile, inferBcp47LanguageCode, isCustomVoiceId, isPrebuiltStudioVoiceName, loadDotEnvIfExists, loadStagePromptContract, loadWorkspaceLocale, mergeIcmLocalePack, normalizeDecisionAnswers, normalizeGemini4ModelId, parseWavMetadata, prepareFlashTtsLeafTranscript, renderPromptTemplate, resampleWav16BitMono, resolveOksModelStack, resolveWorkspaceLocalePath, routeStageComputeWithDecision, saveWorkspaceLocale, selectGemini4TierModel, splitTtsTranscriptIntoSafeChunks, streamGemini4Interaction, supportsMidConversationSystemInput, sanitizeStyleForLockedVoice, unwrapUtteranceFinalParenthetical, verifyVoiceLockSampleLexicalIntegrity, wrapPcm16InWavHeader } from '../interactions/index.js';
-import { type OkfAdjudicationItem, appendBundleLog, applyIntermissionAdjudications, cleanGroundingLinks, curateOkfSources, decodeHtmlEntities, enrichBareDomainSourceTitle, extractHtmlModifiedFromSnippet, extractHtmlTitleFromSnippet, extractIntermissionAdjudications, extractPdfModifiedFromLatin1, findTrailingRelatedConceptsHeadingIndex, formatSourceUrlMiddleEllipsis, generateSourceSlugId, getCanonicalSourceDedupeKeys, getOkfTrustTier, healOrphanOkfFootnotes, inferSourceMimeTypeFromUrl, injectBidirectionalBundleLinks, inspectReferenceExtractionIntegrity, inspectSourceDomainProvenance, isDynamicClockEchoLastModified, isInternalConceptLinkBullet, isLowSignalGroundingUrl, isMultiRecordArchiveUrl, isOkfBlank, isOkfStale, isOkfStatusCurrent, isPdfBlockedByBrowserCsp, mergeConceptDocuments, mergeStage1PublicGapAddendum, normalizeCanonicalSourceUrl, normalizeHttpMimeType, normalizeOkfActor, normalizeOkfSources, normalizeOkfTags, parseOkfDocument, parseOkfTimestampMs, parsePdfDateToIso, regenerateBundleIndexes, resolveRedirect, sanitizeDominantScriptBpeOutliers, serializeOkfDocument, shouldUpgradeSourceTitle, stripTrailingEmptyCitationSection, stripTrailingPortalViewChrome, syncRunToBundle, transliterateNordicAscii, truncateSlugAtWordBoundary, unwrapFencedOkfFrontmatter, validateOkfBundle } from '../okf/index.js';
+import { DECISIONS_API_URL, DEFAULT_EN_UI_LOCALE, DEFAULT_ICM_LOCALE, DEFAULT_LOCKED_VOICE_VERBATIM_STYLE, DEFAULT_WAV_TRAILING_SILENCE_MS, FLASH_TTS_TERMINAL_PAUSE_TAG, GEMINI_4_CARBON_MODEL, GEMINI_4_HYDROGEN_MODEL, GEMINI_4_NEON_MODEL, GEMINI_DECISION_FALLBACK_MODEL, GEMINI_DECISION_MODEL, GEMINI_FLASH_TTS_MODEL, GEMINI_NANO_BANANA_MODEL, INTERACTIONS_API_URL, type IcmLocalePack, MAX_TTS_CHARS_PER_CALL, VOICES_API_URL, buildGoogleDecisionsRequestBody, buildInteractionInputSteps, buildTtsSegmentAudioQaSpec, buildVoiceLockQaSpec, clampThinkingLevelForModel, computeEffectiveTtsSpokenLength, computeVoiceLockFingerprint, condenseVoiceDesignPromptForRetry, createPromptedVoice, deleteStoredVoice, detectAbruptWavSpeechCutoff, detectMediaMimeAndExtension, ensureFlashTtsTerminalPauseTag, ensureWavTrailingSilence, ensureWorkspaceLockedVoice, evaluateDecisions, evaluateTtsSegmentAudioQaAnswers, evaluateVoiceLockQaAnswers, generateFlashTtsAudioInteraction, getPrebuiltStudioVoiceProfile, inferBcp47LanguageCode, isCustomVoiceId, isPrebuiltStudioVoiceName, loadDotEnvIfExists, loadStagePromptContract, loadWorkspaceLocale, mergeIcmLocalePack, normalizeDecisionAnswers, normalizeGemini4ModelId, parseWavMetadata, prepareFlashTtsLeafTranscript, renderPromptTemplate, resampleWav16BitMono, resolveOksModelStack, resolveWorkspaceLocalePath, routeStageComputeWithDecision, saveWorkspaceLocale, selectGemini4TierModel, splitTtsTranscriptIntoSafeChunks, streamGemini4Interaction, supportsMidConversationSystemInput, sanitizeStyleForLockedVoice, unwrapUtteranceFinalParenthetical, verifyVoiceLockSampleLexicalIntegrity, wrapPcm16InWavHeader } from '../interactions/index.js';
+import { type OkfAdjudicationItem, PORTABLE_BUNDLE_ROUTING_FILENAMES, appendBundleLog, applyIntermissionAdjudications, cleanGroundingLinks, curateOkfSources, decodeHtmlEntities, enrichBareDomainSourceTitle, extractHtmlModifiedFromSnippet, extractHtmlTitleFromSnippet, extractIntermissionAdjudications, extractPdfModifiedFromLatin1, findTrailingRelatedConceptsHeadingIndex, formatSourceUrlMiddleEllipsis, generateSourceSlugId, getCanonicalSourceDedupeKeys, getOkfTrustTier, healOrphanOkfFootnotes, inferSourceMimeTypeFromUrl, injectBidirectionalBundleLinks, inspectReferenceExtractionIntegrity, inspectSourceDomainProvenance, isDynamicClockEchoLastModified, isInternalConceptLinkBullet, isLowSignalGroundingUrl, isMultiRecordArchiveUrl, isOkfBlank, isOkfStale, isOkfStatusCurrent, isPdfBlockedByBrowserCsp, isReservedOrRoutingBundleMarkdown, mergeConceptDocuments, mergeStage1PublicGapAddendum, normalizeCanonicalSourceUrl, normalizeHttpMimeType, normalizeOkfActor, normalizeOkfSources, normalizeOkfTags, parseOkfDocument, parseOkfTimestampMs, parsePdfDateToIso, regenerateBundleIndexes, resolveRedirect, sanitizeDominantScriptBpeOutliers, serializeOkfDocument, shouldUpgradeSourceTitle, stripTrailingEmptyCitationSection, stripTrailingPortalViewChrome, syncRunToBundle, transliterateNordicAscii, truncateSlugAtWordBoundary, unwrapFencedOkfFrontmatter, validateOkfBundle, writeBundleConcept } from '../okf/index.js';
 import { OKF_VIZ_CSS, OKF_VIZ_JS, detectIcmDomainMode, detectIcmLanguage, generateBundleVisualization, walkBundleConcepts } from '../viz/index.js';
 import { A2UI_BASIC_CATALOG_ID, A2UI_ICM_CATALOG_ID, A2UI_PING_PONG_MAX_HEADER_SIZE, A2UI_STUDIO_CSS, A2UI_STUDIO_JS, type A2uiEnvelopeMessage, type A2uiUpdateComponentsMessage, type A2uiUpdateDataModelMessage, DEFAULT_MAX_ARTIFACT_AUDIO_BYTES, DEFAULT_TARGET_ARTIFACT_HTML_BYTES, cleanChecklistLabel, closeActiveA2uiPingPongListener, extractChecklistGroupsFromMarkdown, extractDiagramsFromMarkdown, generateA2uiSurface, hasAntigravityBrowserCapability, isAllowedA2uiMediaUrl, normalizeStage2ForA2ui, normalizeVerdictStatus, setJsonPointer, startA2uiPingPongListener, syncA2uiToArtifactDir, validateA2uiCallAgentFunctionMessage, validateA2uiSurfaceMessages } from '../a2ui/index.js';
 import { checkOkfBundleDrift, checkUpstreamSpecs, computeNormalizedSourceSha256, formatIcmPipelineStatus, formatOkfBundleDrift, getIcmPipelineStatus, getOkfBundleInventory, validateIcmWorkspace } from '../ops/index.js';
@@ -10596,19 +10596,28 @@ export async function runIcmSelfTests(): Promise<{ passed: number }> {
 
   // P9: Gemini 4 Tier Router (Hydrogen/Neon/Carbon), System-1 Decisions API (`gemini-decision-1`), & Mid-Conversation `system_input`
   {
-    // P9.a: Model stack resolution, model ID prefix normalization, `XHIGH` clamping on `carbon`, and `system_input` capability detection
+    // P9.a: Pure Google Gemini 4 + Decision 2 model stack resolution, model ID prefix normalization, `XHIGH` clamping on `carbon`, and `system_input` capability detection
     const googleStack = resolveOksModelStack({
-      env: { GEMINI_API_KEY: 'test-gemini-key', OPENAI_API_KEY: 'test-openai-key' },
+      env: { GEMINI_API_KEY: 'test-gemini-key' },
     });
-    const jevHybridStack = resolveOksModelStack({
+    const googlePrefixedDecStack = resolveOksModelStack({
       env: {
         GEMINI_API_KEY: 'test-gemini-key',
-        JEV_API_KEY: 'test-jev-key',
-        OKS_DECISION_MODEL: 'jev/jev-1',
+        OKS_DECISION_MODEL: 'google/gemini-decision-1',
       },
     });
-    const openAiOnlyStack = resolveOksModelStack({
-      env: { OPENAI_API_KEY: 'test-openai-key' },
+    const heuristicOverrideStack = resolveOksModelStack({
+      env: {
+        GEMINI_API_KEY: 'test-gemini-key',
+        OKS_DECISION_PROVIDER: 'heuristic',
+      },
+    });
+    const nonGoogleOnlyStack = resolveOksModelStack({
+      env: {
+        OPENAI_API_KEY: 'ignored-openai-key',
+        ANTHROPIC_API_KEY: 'ignored-anthropic-key',
+        JEV_API_KEY: 'ignored-jev-key',
+      },
     });
     const unconfStack = resolveOksModelStack({ env: {} });
 
@@ -10623,12 +10632,14 @@ export async function runIcmSelfTests(): Promise<{ passed: number }> {
         googleStack.standardModel === GEMINI_4_NEON_MODEL &&
         googleStack.deepModel === GEMINI_4_CARBON_MODEL &&
         googleStack.decisionModel === GEMINI_DECISION_MODEL &&
-        jevHybridStack.provider === 'google' &&
-        jevHybridStack.decisionProvider === 'jev' &&
-        jevHybridStack.decisionModel === 'jev-1' &&
-        openAiOnlyStack.provider === 'openai' &&
-        openAiOnlyStack.decisionProvider === 'openai' &&
-        openAiOnlyStack.decisionModel === 'gpt-6-luna' &&
+        googlePrefixedDecStack.provider === 'google' &&
+        googlePrefixedDecStack.decisionProvider === 'google' &&
+        googlePrefixedDecStack.decisionModel === 'gemini-decision-1' &&
+        heuristicOverrideStack.provider === 'google' &&
+        heuristicOverrideStack.decisionProvider === 'heuristic' &&
+        heuristicOverrideStack.decisionModel === 'heuristic' &&
+        nonGoogleOnlyStack.provider === 'unconfigured' &&
+        nonGoogleOnlyStack.decisionProvider === 'heuristic' &&
         unconfStack.provider === 'unconfigured' &&
         unconfStack.decisionProvider === 'heuristic' &&
         lightSel.model === 'gemini-4-hydrogen' &&
@@ -10647,7 +10658,7 @@ export async function runIcmSelfTests(): Promise<{ passed: number }> {
         supportsMidConversationSystemInput('gemini-4-neon') &&
         supportsMidConversationSystemInput('gemini-4-carbon') &&
         !supportsMidConversationSystemInput('gemini-3.8-flash-tts'),
-      'P9.a resolveOksModelStack prioritizes Gemini 4 trio + gemini-decision-1 when GEMINI_API_KEY is present, normalizes model prefixes, and clamps XHIGH -> HIGH on carbon'
+      'P9.a resolveOksModelStack enforces pure Google Gemini 4 trio + gemini-decision-2 stack, ignores non-Google API keys, normalizes model prefixes, and clamps XHIGH -> HIGH on carbon'
     );
 
     // P9.b: Stage contract `model: auto`, `thinkingLevel: auto`, `minTier`, `visualQa`, and `output.format: decision`
@@ -10842,7 +10853,7 @@ export async function runIcmSelfTests(): Promise<{ passed: number }> {
       else process.env.GEMINI_API_KEY = prevKeySys;
     }
 
-    // P9.d: Google `/v1beta/decisions`, Jev, & OpenAI wire builders, response normalizer, `decision_trace.json`, tier router, and >6 reference ranking
+    // P9.d: Google `/v1beta/decisions` wire builder, response normalizer, `decision_trace.json`, tier router, and >6 reference ranking
     const sampleQuestions = {
       is_grounded: {
         type: 'noul' as const,
@@ -10872,13 +10883,7 @@ export async function runIcmSelfTests(): Promise<{ passed: number }> {
         { type: 'image', mime_type: 'image/png', data: 'AAAA', resolution: 'high' },
       ],
       sampleQuestions,
-      'gemini-decision-1'
-    );
-    const jevDecWire = buildJevDecisionsRequestBody('Audit summary.', sampleQuestions, 'jev-1');
-    const openAiDecWire = buildOpenAiDecisionsRequestBody(
-      'Audit summary.',
-      sampleQuestions,
-      'gpt-6-luna'
+      'gemini-decision-2'
     );
 
     const normGoogleAns = normalizeDecisionAnswers(
@@ -10897,37 +10902,33 @@ export async function runIcmSelfTests(): Promise<{ passed: number }> {
       },
       sampleQuestions
     );
-    const normOpenAiAns = normalizeDecisionAnswers(
+    const normFallbackAns = normalizeDecisionAnswers(
       {
-        results: {
-          is_grounded: { probability: 0.92 },
-          compute_tier: { selected: 'standard' },
-          evidence_depth: { score: 2.2 },
-        },
+        is_grounded: 0.92,
+        compute_tier: 'standard',
+        evidence_depth: 2.2,
       },
       sampleQuestions
     );
 
     assert(
-      googleDecWire.model === 'gemini-decision-1' &&
+      googleDecWire.model === 'gemini-decision-2' &&
         Array.isArray(googleDecWire.input) &&
         (googleDecWire.input as any[])[1]?.type === 'image' &&
         (googleDecWire.input as any[])[1]?.mime_type === 'image/png' &&
         Array.isArray((googleDecWire.questions as any).evidence_depth.criteria) &&
         (googleDecWire.questions as any).evidence_depth.criteria.length === 3 &&
-        jevDecWire.model === 'jev-1' &&
-        (openAiDecWire.questions as any).is_grounded.type === 'predicate' &&
         normGoogleAns.is_grounded?.type === 'noul' &&
         normGoogleAns.is_grounded?.noul === 0.94 &&
         normGoogleAns.compute_tier?.type === 'choice' &&
         normGoogleAns.compute_tier?.choice === 'deep' &&
         normGoogleAns.evidence_depth?.type === 'score' &&
         normGoogleAns.evidence_depth?.score === 2.8 &&
-        normOpenAiAns.is_grounded?.type === 'noul' &&
-        normOpenAiAns.is_grounded?.noul === 0.92 &&
-        normOpenAiAns.compute_tier?.type === 'choice' &&
-        normOpenAiAns.compute_tier?.choice === 'standard',
-      'P9.d1 Google /v1beta/decisions (ordered string[] score + multimodal blocks), Jev, and OpenAI (predicate) wire builders and response normalizer match specifications'
+        normFallbackAns.is_grounded?.type === 'noul' &&
+        normFallbackAns.is_grounded?.noul === 0.92 &&
+        normFallbackAns.compute_tier?.type === 'choice' &&
+        normFallbackAns.compute_tier?.choice === 'standard',
+      'P9.d1 Google /v1beta/decisions (ordered string[] score + multimodal blocks) wire builder and generative-fallback response normalizer match specifications'
     );
 
     const tmpP9DecDir = fs.mkdtempSync(path.join(os.tmpdir(), 'icm-p9-decisions-'));
@@ -19075,6 +19076,146 @@ export async function runIcmSelfTests(): Promise<{ passed: number }> {
                           stage3ResP9bf?.items[0]?.referenceAttribution === undefined,
                         `P9.bf enforces global [hidden] CSS & href-free PDF native button when hidden, strips truncated multi-dot grounding brackets, detects prematurely closed Stage 2 module narrations, and drops signage-bleeding referenceImages on Stage 3 Visual QA retry 2 (refCounts=${nanoImageRefCounts.join(',')}, qaCalls=${visualQaCalls}, trunc=${JSON.stringify(truncDetected.map((t) => t.slotKey))})`
                       );
+
+                      // P9.bg: Portable vendor-neutral OKF v0.3 bundle outputs (`CONTEXT.md` + `llms.txt`) & strict conformance parity
+                      const tmpP9bgWs = fs.mkdtempSync(path.join(os.tmpdir(), 'oks-p9bg-portable-'));
+                      try {
+                        const p9bgBundle = path.join(tmpP9bgWs, 'bundle');
+                        fs.mkdirSync(path.join(p9bgBundle, 'research'), { recursive: true });
+                        fs.mkdirSync(path.join(p9bgBundle, 'references'), { recursive: true });
+                        fs.writeFileSync(
+                          path.join(p9bgBundle, 'index.md'),
+                          [
+                            '---',
+                            'okf_version: "0.3"',
+                            'title: Open Knowledge Studio Bundle',
+                            'description: Compounding OKF v0.3 knowledge bundle for this ICM workspace.',
+                            'license: MIT',
+                            '---',
+                            '',
+                            '# Knowledge Bundle Index',
+                            '',
+                          ].join('\n'),
+                          'utf-8'
+                        );
+                        fs.writeFileSync(
+                          path.join(p9bgBundle, 'research', 'portable-domain-guide.md'),
+                          [
+                            '---',
+                            'type: Regulatory Guide',
+                            'title: Portable Domain Compliance Guide',
+                            'description: Grounded regulatory guide consumable by any external AI agent.',
+                            'status: stable',
+                            'generated: { by: "icm/gemini-4-carbon", at: "2026-12-18T10:00:00Z" }',
+                            'verified: [{ by: "human:reviewer-one", at: "2026-12-18T10:05:00Z" }]',
+                            'sources:',
+                            '  - id: primary-act-2026',
+                            '    resource: https://authority.example.gov/act-2026',
+                            '    title: Official Statutory Act 2026',
+                            '---',
+                            '',
+                            'All obligations trace to the official statute[^primary-act-2026].',
+                            '',
+                            '[^primary-act-2026]: Official Statutory Act 2026',
+                            '',
+                          ].join('\n'),
+                          'utf-8'
+                        );
+                        fs.writeFileSync(
+                          path.join(p9bgBundle, 'references', 'open-registry-feed.md'),
+                          [
+                            '---',
+                            'type: Reference',
+                            'title: Open Registry API Record',
+                            'description: Machine-verified primary registry payload.',
+                            'status: stable',
+                            'generated: { by: "registry-open-data-sync/1.0", at: "2026-12-18T09:50:00Z" }',
+                            'verified: [{ by: "registry-open-data-sync/1.0", at: "2026-12-18T09:51:00Z" }]',
+                            'sources:',
+                            '  - id: reg-api',
+                            '    resource: https://api.authority.example.gov/v1/units/42',
+                            '    title: Unit 42 JSON Record',
+                            '---',
+                            '',
+                            '# Extracted Record',
+                            '',
+                            '- Verified capacity: 420 units[^reg-api].',
+                            '',
+                            '[^reg-api]: Unit 42 JSON Record',
+                            '',
+                          ].join('\n'),
+                          'utf-8'
+                        );
+                        appendBundleLog(
+                          p9bgBundle,
+                          'Verification',
+                          'research/portable-domain-guide',
+                          'Portable Domain Compliance Guide'
+                        );
+                        fs.writeFileSync(path.join(p9bgBundle, 'a2ui.html'), '<!doctype html><title>Studio</title>', 'utf-8');
+                        fs.writeFileSync(path.join(p9bgBundle, 'viz.html'), '<!doctype html><title>Graph</title>', 'utf-8');
+
+                        regenerateBundleIndexes(p9bgBundle);
+
+                        const ctxMdRaw = fs.readFileSync(path.join(p9bgBundle, 'CONTEXT.md'), 'utf-8');
+                        const llmsTxtRaw = fs.readFileSync(path.join(p9bgBundle, 'llms.txt'), 'utf-8');
+                        const strictPortableVal = validateOkfBundle(p9bgBundle, { strict: true });
+                        const walkedPortable = walkBundleConcepts(p9bgBundle);
+                        const portableStatus = getIcmPipelineStatus({ workspaceRoot: tmpP9bgWs });
+                        const portableStatusFmt = formatIcmPipelineStatus(portableStatus);
+
+                        let contextWriteBlocked = false;
+                        try {
+                          writeBundleConcept(
+                            p9bgBundle,
+                            'CONTEXT',
+                            '---\ntype: Note\ntitle: Illegal\n---\nBody\n'
+                          );
+                        } catch (err: any) {
+                          contextWriteBlocked = /CONTEXT\.md is reserved/.test(
+                            String(err?.message || err)
+                          );
+                        }
+
+                        // Ensure stray un-frontmattered .md files still emit W120 per SPEC.md §3.2
+                        fs.writeFileSync(
+                          path.join(p9bgBundle, 'STRAY_NOTES.md'),
+                          '# Stray un-frontmattered file\n',
+                          'utf-8'
+                        );
+                        const strayVal = validateOkfBundle(p9bgBundle, { strict: true });
+
+                        assert(
+                          PORTABLE_BUNDLE_ROUTING_FILENAMES.has('CONTEXT.md') &&
+                            isReservedOrRoutingBundleMarkdown('CONTEXT.md') &&
+                            isReservedOrRoutingBundleMarkdown('index.md') &&
+                            !ctxMdRaw.startsWith('---') &&
+                            ctxMdRaw.includes('# Portable Domain Compliance Guide — Portable OKF v0.3 + ICM Routing Map (`CONTEXT.md`)') &&
+                            ctxMdRaw.includes('[Portable Domain Compliance Guide](research/portable-domain-guide.md)') &&
+                            ctxMdRaw.includes('[Open Registry API Record](references/open-registry-feed.md)') &&
+                            ctxMdRaw.includes('[`a2ui.html`](a2ui.html)') &&
+                            ctxMdRaw.includes('[`viz.html`](viz.html)') &&
+                            llmsTxtRaw.startsWith('# Portable Domain Compliance Guide\n') &&
+                            llmsTxtRaw.includes('## Verified Knowledge Concepts') &&
+                            llmsTxtRaw.includes('## Primary Open-Data & Grounded References') &&
+                            llmsTxtRaw.includes('## Optional') &&
+                            llmsTxtRaw.includes('- [Portable Domain Compliance Guide](research/portable-domain-guide.md):') &&
+                            llmsTxtRaw.includes('- [Open Registry API Record](references/open-registry-feed.md):') &&
+                            strictPortableVal.passed === true &&
+                            strictPortableVal.errors === 0 &&
+                            strictPortableVal.warnings === 0 &&
+                            walkedPortable.length === 2 &&
+                            portableStatus.bundle.hasContextMd === true &&
+                            portableStatus.bundle.hasLlmsTxt === true &&
+                            portableStatusFmt.includes('CONTEXT.md [READY] | llms.txt [READY]') &&
+                            contextWriteBlocked === true &&
+                            strayVal.passed === false &&
+                            strayVal.findings.some((f) => f.code === 'W120' && f.path === 'STRAY_NOTES.md'),
+                          `P9.bg regenerateBundleIndexes emits portable CONTEXT.md & llms.txt with 0 strict OKF findings while preserving W120 on stray un-frontmattered .md files (strictFindings=${JSON.stringify(strictPortableVal.findings)})`
+                        );
+                      } finally {
+                        fs.rmSync(tmpP9bgWs, { recursive: true, force: true });
+                      }
                     }
                   }
                 }

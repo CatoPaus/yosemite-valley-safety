@@ -25,7 +25,7 @@ import {
   saveWorkspaceLocale,
   supportsMidConversationSystemInput,
 } from '../interactions/index.js';
-import { type CurateOkfSourcesOptions, type OKFActorEvent, type OKFDocument, type OKFFrontmatter, type OKFSource, type OkfAdjudicationItem, RESERVED_OKF_FILENAMES, type TrustTier, appendBundleLog, applyIntermissionAdjudications, cleanGroundingLinks, curateOkfSources, extractIntermissionAdjudications, getOkfTrustTier, hydrateWorkspacePdfPreviews, isOkfConceptDocument, isOkfStale, mergeStage1PublicGapAddendum, normalizeIsoTimestamp, normalizeOkfActor, normalizeVerified, parseOkfDocument, parseOkfTimestampMs, regenerateBundleIndexes, sanitizeDominantScriptBpeOutliers, serializeOkfDocument, syncRunToBundle } from '../okf/index.js';
+import { type CurateOkfSourcesOptions, type OKFActorEvent, type OKFDocument, type OKFFrontmatter, type OKFSource, type OkfAdjudicationItem, type TrustTier, appendBundleLog, applyIntermissionAdjudications, cleanGroundingLinks, curateOkfSources, extractIntermissionAdjudications, getOkfTrustTier, hydrateWorkspacePdfPreviews, isOkfConceptDocument, isOkfStale, isReservedOrRoutingBundleMarkdown, mergeStage1PublicGapAddendum, normalizeIsoTimestamp, normalizeOkfActor, normalizeVerified, parseOkfDocument, parseOkfTimestampMs, regenerateBundleIndexes, sanitizeDominantScriptBpeOutliers, serializeOkfDocument, syncRunToBundle } from '../okf/index.js';
 import { generateBundleVisualization } from '../viz/index.js';
 import { closeActiveA2uiPingPongListener, generateA2uiSurface } from '../a2ui/index.js';
 import { loadWorkspaceLayers, loadWorkspaceLayersWithDecisionRanking, printDryRunPreview, writeStageAssembledInput, writeStageThinkingTrace } from './layers.js';
@@ -600,12 +600,7 @@ export async function runStage1Flow(input: {
   const allStage1Sources = Array.isArray(stage1Doc.frontmatter.sources)
     ? stage1Doc.frontmatter.sources
     : [];
-  if (
-    allStage1Sources.length > 0 &&
-    (activeStack.decisionProvider === 'google' ||
-      activeStack.decisionProvider === 'jev' ||
-      activeStack.decisionProvider === 'openai')
-  ) {
+  if (allStage1Sources.length > 0 && activeStack.decisionProvider === 'google') {
     try {
       const PROVENANCE_AUDIT_BATCH_SIZE = 25;
       const flaggedSupersededIds: string[] = [];
@@ -917,8 +912,7 @@ async function executeStage1PublicGapPass(options: {
   const hasExplicitFilter =
     Boolean(options.forceAllCandidates) ||
     (Array.isArray(options.itemIds) && options.itemIds.length > 0);
-  const canUseDecisionGate =
-    activeStack.decisionProvider === 'google' || activeStack.decisionProvider === 'openai';
+  const canUseDecisionGate = activeStack.decisionProvider === 'google';
 
   if (!hasExplicitFilter && !canUseDecisionGate) {
     return {
@@ -1755,7 +1749,7 @@ export function verifyOkfConcept(
           } else if (
             entry.isFile() &&
             entry.name.endsWith('.md') &&
-            !RESERVED_OKF_FILENAMES.has(entry.name) &&
+            !isReservedOrRoutingBundleMarkdown(entry.name) &&
             path.resolve(refFull) !== resolvedTarget
           ) {
             try {

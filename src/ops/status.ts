@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 
 import { type OksResolvedModelStack, resolveOksModelStack } from '../interactions/index.js';
-import { type TrustTier, getOkfTrustTier, inspectSourceDomainProvenance, isOkfBlank, isOkfConceptDocument, isOkfStale, normalizeOkfSources, normalizeVerified, parseOkfDocument } from '../okf/index.js';
+import { type TrustTier, getOkfTrustTier, inspectSourceDomainProvenance, isOkfBlank, isOkfConceptDocument, isOkfStale, isReservedOrRoutingBundleMarkdown, normalizeOkfSources, normalizeVerified, parseOkfDocument } from '../okf/index.js';
 
 export interface IcmBundleConceptStatus {
   relativePath: string;
@@ -56,6 +56,8 @@ export interface IcmPipelineStatusReport {
     machineConfirmedCount: number;
     unverifiedCount: number;
     staleCount: number;
+    hasContextMd: boolean;
+    hasLlmsTxt: boolean;
     hasVizHtml: boolean;
     hasA2uiHtml: boolean;
     concepts: IcmBundleConceptStatus[];
@@ -91,8 +93,7 @@ export function getIcmPipelineStatus(options?: {
       } else if (
         entry.isFile() &&
         entry.name.endsWith('.md') &&
-        entry.name !== 'index.md' &&
-        entry.name !== 'log.md'
+        !isReservedOrRoutingBundleMarkdown(entry.name)
       ) {
         try {
           const raw = fs.readFileSync(fullPath, 'utf-8');
@@ -339,6 +340,8 @@ export function getIcmPipelineStatus(options?: {
         .length,
       unverifiedCount: bundleConcepts.filter((c) => c.trustTier === 'unverified').length,
       staleCount: bundleConcepts.filter((c) => c.isStale).length,
+      hasContextMd: fs.existsSync(path.join(bundleDir, 'CONTEXT.md')),
+      hasLlmsTxt: fs.existsSync(path.join(bundleDir, 'llms.txt')),
       hasVizHtml: fs.existsSync(path.join(bundleDir, 'viz.html')),
       hasA2uiHtml: fs.existsSync(path.join(bundleDir, 'a2ui.html')),
       concepts: bundleConcepts,
@@ -368,7 +371,7 @@ export function formatIcmPipelineStatus(report: IcmPipelineStatusReport): string
       ? `, ${report.bundle.machineConfirmedCount} machine-confirmed`
       : '';
   lines.push(
-    `OKF v0.3 Bundle: ${report.bundle.conceptCount} concept(s) (${report.bundle.humanReviewedCount} human-reviewed${machineBundlePart}, ${report.bundle.unverifiedCount} unverified, ${report.bundle.staleCount} stale) | viz.html [${report.bundle.hasVizHtml ? 'READY' : 'NONE'}] | a2ui.html [${report.bundle.hasA2uiHtml ? 'READY' : 'NONE'}]`
+    `OKF v0.3 Bundle: ${report.bundle.conceptCount} concept(s) (${report.bundle.humanReviewedCount} human-reviewed${machineBundlePart}, ${report.bundle.unverifiedCount} unverified, ${report.bundle.staleCount} stale) | CONTEXT.md [${report.bundle.hasContextMd ? 'READY' : 'NONE'}] | llms.txt [${report.bundle.hasLlmsTxt ? 'READY' : 'NONE'}] | viz.html [${report.bundle.hasVizHtml ? 'READY' : 'NONE'}] | a2ui.html [${report.bundle.hasA2uiHtml ? 'READY' : 'NONE'}]`
   );
   for (const c of report.bundle.concepts) {
     lines.push(

@@ -3,7 +3,7 @@ import * as path from 'path';
 
 import { DEFAULT_GEMINI_DEEP_MODEL, DEFAULT_ICM_LOCALE, loadWorkspaceLocale } from '../interactions/index.js';
 import { normalizeIsoTimestamp, parseValidIsoTimestamp } from './timestamps.js';
-import { type OKFActorEvent, type OKFDocument, type OKFFrontmatter, type OKFSource, RESERVED_OKF_FILENAMES, getOkfTrustTier, isOkfBlank, isOkfConceptDocument, normalizeOkfSources, normalizeOkfTags, normalizeVerified, parseOkfDocument, parseOkfTimestampMs, serializeOkfDocument, transliterateNordicAscii, truncateSlugAtWordBoundary, validateOkfDocument } from './document.js';
+import { type OKFActorEvent, type OKFDocument, type OKFFrontmatter, type OKFSource, PORTABLE_BUNDLE_ROUTING_FILENAMES, RESERVED_OKF_FILENAMES, type TrustTier, getOkfTrustTier, isOkfBlank, isOkfConceptDocument, isOkfStale, isReservedOrRoutingBundleMarkdown, normalizeOkfSources, normalizeOkfTags, normalizeVerified, parseOkfDocument, parseOkfTimestampMs, serializeOkfDocument, transliterateNordicAscii, truncateSlugAtWordBoundary, validateOkfDocument } from './document.js';
 import { findTrailingRelatedConceptsHeadingIndex, getCanonicalSourceDedupeKeys, healOrphanOkfFootnotes, inferSourceMimeTypeFromUrl, isInternalConceptLinkBullet, isMultiRecordArchiveUrl, isVertexRedirectUrl, normalizeHttpMimeType, normalizeSourceMatchKey } from './provenance.js';
 
 function isCodeFenceDelimiter(line: string): string | null {
@@ -475,6 +475,11 @@ export function writeBundleConcept(
       `Cannot write concept to "${baseName}": index.md and log.md are reserved OKF filenames (SPEC.md §3.1).`
     );
   }
+  if (PORTABLE_BUNDLE_ROUTING_FILENAMES.has(baseName) || baseName.toLowerCase() === 'context.md') {
+    throw new Error(
+      `Cannot write concept to "${baseName}": CONTEXT.md is reserved for the portable ICM bundle routing map.`
+    );
+  }
 
   const doc: OKFDocument =
     typeof docInput === 'string' ? parseOkfDocument(docInput) : docInput;
@@ -539,17 +544,224 @@ export function writeBundleConcept(
   };
 }
 
+interface PortableBundleConceptSummary {
+  relPath: string;
+  encodedRelPath: string;
+  title: string;
+  description: string;
+  type: string;
+  status: string;
+  supersededBy?: string;
+  trustTier: TrustTier;
+  verifiedBy?: string;
+  isStale: boolean;
+  staleAfter?: string;
+  sourcesCount: number;
+  isReference: boolean;
+}
+
+function encodeRelativeMarkdownHref(relPath: string): string {
+  return relPath
+    .split('/')
+    .map((seg) => encodeURIComponent(seg))
+    .join('/');
+}
+
+function escapeGfmTableCell(text: string): string {
+  return String(text || '')
+    .replace(/\r?\n+/g, ' ')
+    .replace(/\|/g, '\\|')
+    .trim();
+}
+
+function resolvePortableBundleHeaderMeta(
+  rootFm: OKFFrontmatter,
+  concepts: PortableBundleConceptSummary[]
+): { title: string; description: string } {
+  const rawRootTitle = typeof rootFm.title === 'string' ? rootFm.title.trim() : '';
+  const rawRootDesc = typeof rootFm.description === 'string' ? rootFm.description.trim() : '';
+  const isDefaultTemplateTitle =
+    !rawRootTitle || rawRootTitle === 'Open Knowledge Studio Bundle';
+  const isDefaultTemplateDesc =
+    !rawRootDesc ||
+    rawRootDesc === 'Compounding OKF v0.3 knowledge bundle for this ICM workspace.';
+
+  const activePrimaryConcepts = concepts.filter(
+    (c) => !c.isReference && c.status !== 'deprecated'
+  );
+  const leadPrimary = activePrimaryConcepts[0] || concepts[0];
+
+  const title = !isDefaultTemplateTitle
+    ? rawRootTitle
+    : activePrimaryConcepts.length === 1 && leadPrimary?.title
+      ? leadPrimary.title
+      : activePrimaryConcepts.length > 1 && leadPrimary?.title
+        ? `${leadPrimary.title} (+${activePrimaryConcepts.length - 1} Knowledge Concepts)`
+        : rawRootTitle || leadPrimary?.title || 'OKF v0.3 Knowledge Bundle';
+
+  const description = !isDefaultTemplateDesc
+    ? rawRootDesc
+    : leadPrimary?.description
+      ? leadPrimary.description
+      : rawRootDesc ||
+        'Portable, vendor-neutral Open Knowledge Format (OKF v0.3) knowledge bundle with verified primary-source provenance.';
+
+  return { title, description };
+}
+
+function renderPortableBundleContextMd(
+  resolvedRoot: string,
+  rootFm: OKFFrontmatter,
+  concepts: PortableBundleConceptSummary[]
+): string {
+  const { title, description } = resolvePortableBundleHeaderMeta(rootFm, concepts);
+  const humanCount = concepts.filter((c) => c.trustTier === 'human-reviewed').length;
+  const machineCount = concepts.filter((c) => c.trustTier === 'machine-confirmed').length;
+  const totalSources = concepts.reduce((acc, c) => acc + c.sourcesCount, 0);
+  const licensePart =
+    typeof rootFm.license === 'string' && rootFm.license.trim()
+      ? ` · License: \`${rootFm.license.trim()}\``
+      : '';
+
+  const lines: string[] = [
+    `# ${title} — Portable OKF v0.3 + ICM Routing Map (\`CONTEXT.md\`)`,
+    '',
+    `> ${description}`,
+    '',
+    `Portable, vendor-neutral **Open Knowledge Format (\`OKF v0.3\`, \`okf_version: "0.3"\`)** bundle (${concepts.length} concept${concepts.length === 1 ? '' : 's'}: ${humanCount} \`human-reviewed\`, ${machineCount} \`machine-confirmed\`, ${totalSources} cited source entry/entries${licensePart}). Consumable by **any** AI agent, LLM, IDE, or RAG pipeline (Gemini, Claude, ChatGPT, Grok, Cursor, local Gemma/Llama, or deterministic code) with **zero runtime dependencies**.`,
+    '',
+    '---',
+    '',
+    '## Consumer Rules (`OKF v0.3` §§5 & 11.2)',
+    '',
+    '1. **Progressive Disclosure:** Start at [`index.md`](index.md) or [`llms.txt`](llms.txt) and load only the concept files needed for the user query.',
+    '2. **Current Lifecycle (`status`):** Treat `stable` (or omitted `status`) concepts as current. Treat `draft`, `deprecated` (follow `superseded_by`), and unknown `status` values as non-current.',
+    '3. **Current-Only Trust (`trust_tier`):** Compute trust strictly from `verified[]` events where `verified[].at >= generated.at` (`human:<id>` -> `human-reviewed`; `<producer>/<version>` -> `machine-confirmed`; none or older than `generated.at` -> `unverified`).',
+    '4. **Freshness & Verbatim Provenance:** Treat `now >= stale_after` (or unparseable `stale_after`) as stale ("re-check upstream"), and preserve inline `[^source-id]` citations bound to `frontmatter.sources[]`.',
+    '',
+    '---',
+    '',
+    '## Concept Routing Table',
+    '',
+    '| Concept | Type | Status | Trust Tier | Freshness | Sources |',
+    '| :--- | :--- | :--- | :--- | :--- | ---: |',
+  ];
+
+  for (const c of concepts) {
+    const trustCell = c.verifiedBy ? `\`${c.trustTier}\` (\`${c.verifiedBy}\`)` : `\`${c.trustTier}\``;
+    const statusCell =
+      c.status === 'deprecated' && c.supersededBy
+        ? `\`deprecated\` (-> \`${c.supersededBy}\`)`
+        : `\`${c.status}\``;
+    const freshCell = c.isStale
+      ? c.staleAfter
+        ? `stale (\`${c.staleAfter}\`)`
+        : 'stale'
+      : c.staleAfter
+        ? `fresh (until \`${c.staleAfter}\`)`
+        : 'fresh';
+    lines.push(
+      `| [${escapeGfmTableCell(c.title)}](${c.encodedRelPath}) | \`${escapeGfmTableCell(c.type)}\` | ${escapeGfmTableCell(statusCell)} | ${escapeGfmTableCell(trustCell)} | ${escapeGfmTableCell(freshCell)} | ${c.sourcesCount} |`
+    );
+  }
+
+  lines.push('', '---', '', '## Bundle Entrypoints & Surfaces', '');
+  lines.push('* [`index.md`](index.md) — Official OKF v0.3 progressive-disclosure directory index (`okf_version: "0.3"`).');
+  lines.push('* [`llms.txt`](llms.txt) — Standard `llms.txt` machine-readable index for web crawlers and external LLMs.');
+  if (fs.existsSync(path.join(resolvedRoot, 'log.md'))) {
+    lines.push('* [`log.md`](log.md) — Chronological OKF v0.3 bundle audit log (`## YYYY-MM-DD`).');
+  }
+  if (fs.existsSync(path.join(resolvedRoot, 'a2ui.html'))) {
+    lines.push('* [`a2ui.html`](a2ui.html) — Self-contained offline A2UI v1.0 interactive Studio surface.');
+  }
+  if (fs.existsSync(path.join(resolvedRoot, 'viz.html'))) {
+    lines.push('* [`viz.html`](viz.html) — Self-contained offline Cytoscape.js OKF v0.3 provenance graph explorer.');
+  }
+  lines.push('');
+
+  return lines.join('\n');
+}
+
+function renderPortableBundleLlmsTxt(
+  resolvedRoot: string,
+  rootFm: OKFFrontmatter,
+  concepts: PortableBundleConceptSummary[]
+): string {
+  const { title, description } = resolvePortableBundleHeaderMeta(rootFm, concepts);
+  const humanCount = concepts.filter((c) => c.trustTier === 'human-reviewed').length;
+  const machineCount = concepts.filter((c) => c.trustTier === 'machine-confirmed').length;
+
+  const primaryConcepts = concepts.filter(
+    (c) => !c.isReference && c.status !== 'deprecated'
+  );
+  const referenceConcepts = concepts.filter(
+    (c) => c.isReference && c.status !== 'deprecated'
+  );
+  const deprecatedConcepts = concepts.filter((c) => c.status === 'deprecated');
+
+  const formatConceptBullet = (c: PortableBundleConceptSummary): string => {
+    const cleanDesc = c.description.replace(/\r?\n+/g, ' ').trim();
+    const metaTag = `[${c.type} · ${c.trustTier} · ${c.sourcesCount} source${c.sourcesCount === 1 ? '' : 's'}]`;
+    return cleanDesc
+      ? `- [${c.title}](${c.encodedRelPath}): ${metaTag} ${cleanDesc}`
+      : `- [${c.title}](${c.encodedRelPath}): ${metaTag}`;
+  };
+
+  const lines: string[] = [
+    `# ${title}`,
+    '',
+    `> ${description} (Open Knowledge Format OKF v0.3 — ${concepts.length} concept${concepts.length === 1 ? '' : 's'}, ${humanCount} human-reviewed, ${machineCount} machine-confirmed).`,
+    '',
+    'This portable OKF v0.3 knowledge bundle consists of plain UTF-8 Markdown files with YAML 1.2 frontmatter recording primary-source URIs (`sources[]`), timestamps (`generated.at`, `verified[].at`, `retrieved_at`, `last_modified`, `stale_after`), current-only `trust_tier` status, and inline `[^id]` citations.',
+  ];
+
+  if (primaryConcepts.length > 0) {
+    lines.push('', '## Verified Knowledge Concepts', '');
+    for (const c of primaryConcepts) {
+      lines.push(formatConceptBullet(c));
+    }
+  }
+
+  if (referenceConcepts.length > 0) {
+    lines.push('', '## Primary Open-Data & Grounded References', '');
+    for (const c of referenceConcepts) {
+      lines.push(formatConceptBullet(c));
+    }
+  }
+
+  lines.push('', '## Optional', '');
+  lines.push('- [Bundle Directory Index](index.md): Official OKF v0.3 progressive-disclosure root index (`okf_version: "0.3"`).');
+  lines.push('- [Agent Context & Consumer Rules](CONTEXT.md): ICM progressive-disclosure routing table and OKF v0.3 trust/freshness rules.');
+  if (fs.existsSync(path.join(resolvedRoot, 'log.md'))) {
+    lines.push('- [Directory Update Log](log.md): Chronological OKF v0.3 bundle audit history.');
+  }
+  if (fs.existsSync(path.join(resolvedRoot, 'a2ui.html'))) {
+    lines.push('- [Interactive A2UI v1.0 Studio](a2ui.html): Self-contained offline multimodal knowledge studio.');
+  }
+  if (fs.existsSync(path.join(resolvedRoot, 'viz.html'))) {
+    lines.push('- [OKF Knowledge Graph](viz.html): Self-contained offline Cytoscape.js provenance graph.');
+  }
+  for (const c of deprecatedConcepts) {
+    lines.push(formatConceptBullet(c));
+  }
+  lines.push('');
+
+  return lines.join('\n');
+}
+
 /**
- * 100% deterministic `index.md` generator for an OKF v0.3 bundle (`SPEC.md` §8 & §8.1).
+ * 100% deterministic `index.md`, `CONTEXT.md`, and `llms.txt` generator for an OKF v0.3 bundle (`SPEC.md` §8 & §8.1).
  * Preserves existing root `index.md` metadata (`title`, `description`, `license`, `x-*`) while
  * stamping `okf_version: "0.3"`, keeps subdirectory `index.md` files free of frontmatter,
- * and skips `.`-prefixed paths and `.md` files without a non-empty `type` (`SPEC.md` §3.2).
+ * skips `.`-prefixed paths and `.md` files without a non-empty `type` (`SPEC.md` §3.2),
+ * and emits portable `CONTEXT.md` (ICM routing map) + `llms.txt` (`llmstxt.org` index) whenever concepts exist.
  */
 export function regenerateBundleIndexes(bundleRoot: string): string[] {
   const resolvedRoot = path.resolve(bundleRoot);
   if (!fs.existsSync(resolvedRoot)) return [];
 
   const dirsToIndex = new Set<string>([resolvedRoot]);
+  const allConcepts: PortableBundleConceptSummary[] = [];
   function scanDirs(dir: string) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       if (entry.name.startsWith('.')) continue;
@@ -559,14 +771,47 @@ export function regenerateBundleIndexes(bundleRoot: string): string[] {
       } else if (
         entry.isFile() &&
         entry.name.endsWith('.md') &&
-        !RESERVED_OKF_FILENAMES.has(entry.name)
+        !isReservedOrRoutingBundleMarkdown(entry.name)
       ) {
+        let doc: OKFDocument;
         try {
-          const doc = parseOkfDocument(fs.readFileSync(fullPath, 'utf-8'));
+          doc = parseOkfDocument(fs.readFileSync(fullPath, 'utf-8'));
           if (!isOkfConceptDocument(doc)) continue;
         } catch {
           continue;
         }
+        const fm = doc.frontmatter || {};
+        const relPath = path.relative(resolvedRoot, fullPath).replace(/\\/g, '/');
+        const verifiedEvents = normalizeVerified(fm);
+        const normSources = normalizeOkfSources(fm);
+        const rawStatus = isOkfBlank(fm.status) ? 'stable' : String(fm.status).trim();
+        const isReference =
+          relPath.startsWith('references/') ||
+          String(fm.type || '').trim().toLowerCase() === 'reference';
+        allConcepts.push({
+          relPath,
+          encodedRelPath: encodeRelativeMarkdownHref(relPath),
+          title: String(fm.title || path.basename(entry.name, '.md')).trim(),
+          description: typeof fm.description === 'string' ? fm.description.trim() : '',
+          type: String(fm.type).trim(),
+          status: rawStatus,
+          ...(typeof fm.superseded_by === 'string' && fm.superseded_by.trim()
+            ? { supersededBy: fm.superseded_by.trim() }
+            : {}),
+          trustTier: getOkfTrustTier(fm),
+          verifiedBy: verifiedEvents[verifiedEvents.length - 1]?.by,
+          isStale: isOkfStale(fm),
+          ...(typeof fm.stale_after === 'string' && fm.stale_after.trim()
+            ? { staleAfter: fm.stale_after.trim() }
+            : {}),
+          sourcesCount:
+            normSources.length > 0
+              ? normSources.length
+              : typeof fm.resource === 'string' && /^https?:\/\//i.test(fm.resource.trim())
+                ? 1
+                : 0,
+          isReference,
+        });
         let cur = path.dirname(fullPath);
         while (cur.startsWith(resolvedRoot)) {
           dirsToIndex.add(cur);
@@ -577,6 +822,7 @@ export function regenerateBundleIndexes(bundleRoot: string): string[] {
     }
   }
   scanDirs(resolvedRoot);
+  allConcepts.sort((a, b) => a.relPath.localeCompare(b.relPath));
 
   // Sort directories deepest first so subdirectory descriptions roll up deterministically
   const sortedDirs = Array.from(dirsToIndex).sort((a, b) => {
@@ -611,7 +857,7 @@ export function regenerateBundleIndexes(bundleRoot: string): string[] {
       .sort((a, b) => a.name.localeCompare(b.name));
 
     for (const child of children) {
-      if (child.name.startsWith('.') || RESERVED_OKF_FILENAMES.has(child.name)) continue;
+      if (child.name.startsWith('.') || isReservedOrRoutingBundleMarkdown(child.name)) continue;
       const fullChild = path.join(directory, child.name);
       if (child.isFile() && child.name.endsWith('.md')) {
         try {
@@ -704,6 +950,23 @@ export function regenerateBundleIndexes(bundleRoot: string): string[] {
         );
       }
     }
+  }
+
+  if (allConcepts.length > 0) {
+    const rootFm = readPreservedRootFrontmatter(path.join(resolvedRoot, 'index.md'));
+    const contextMdPath = path.join(resolvedRoot, 'CONTEXT.md');
+    const llmsTxtPath = path.join(resolvedRoot, 'llms.txt');
+    fs.writeFileSync(
+      contextMdPath,
+      renderPortableBundleContextMd(resolvedRoot, rootFm, allConcepts),
+      'utf-8'
+    );
+    fs.writeFileSync(
+      llmsTxtPath,
+      renderPortableBundleLlmsTxt(resolvedRoot, rootFm, allConcepts),
+      'utf-8'
+    );
+    writtenPaths.push(contextMdPath, llmsTxtPath);
   }
 
   return writtenPaths;
@@ -903,7 +1166,7 @@ export function injectBidirectionalBundleLinks(
       } else if (
         entry.isFile() &&
         entry.name.endsWith('.md') &&
-        !RESERVED_OKF_FILENAMES.has(entry.name)
+        !isReservedOrRoutingBundleMarkdown(entry.name)
       ) {
         try {
           const doc = parseOkfDocument(fs.readFileSync(fullPath, 'utf-8'));
@@ -967,7 +1230,7 @@ export function injectBidirectionalBundleLinks(
       return null;
     }
     const baseName = path.posix.basename(candidate);
-    if (RESERVED_OKF_FILENAMES.has(`${baseName}.md`)) return null;
+    if (isReservedOrRoutingBundleMarkdown(`${baseName}.md`)) return null;
     return conceptsById.has(candidate) ? candidate : null;
   };
 
@@ -1588,6 +1851,19 @@ export function validateOkfBundle(
             `log.md puts the newest date first (section 9); ${dates[i + 1].date} follows ${dates[i].date}`
           );
         }
+      }
+      continue;
+    }
+
+    if (path.dirname(mdFile) === resolvedBundle && baseName.toLowerCase() === 'context.md') {
+      if (startsWithFm) {
+        addFinding(
+          mdFile,
+          1,
+          'warning',
+          'W120',
+          'bundle-root CONTEXT.md routing map should not carry concept frontmatter'
+        );
       }
       continue;
     }

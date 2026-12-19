@@ -28,8 +28,8 @@
   "a2ui": {
     "repository": "google/A2UI",
     "branch": "main",
-    "commit": "64e7a9d541b549ea663b1bf57a92c2e36c04a9b1",
-    "committedAt": "2026-12-18T00:09:13Z",
+    "commit": "007636305526e1ede23008d0cca176aea0e33e6e",
+    "committedAt": "2026-12-18T18:07:13Z",
     "trackedPaths": [
       "specification/v1_0",
       "specification/versions.json",

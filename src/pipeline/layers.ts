@@ -11,7 +11,7 @@ import {
   evaluateDecisions,
   resolveOksModelStack,
 } from '../interactions/index.js';
-import { type OKFSource, RESERVED_OKF_FILENAMES, getOkfTrustTier, inspectReferenceExtractionIntegrity, isOkfConceptDocument, isOkfStale, normalizeOkfTags, parseOkfDocument } from '../okf/index.js';
+import { type OKFSource, getOkfTrustTier, inspectReferenceExtractionIntegrity, isOkfConceptDocument, isOkfStale, isReservedOrRoutingBundleMarkdown, normalizeOkfTags, parseOkfDocument } from '../okf/index.js';
 
 const MAX_HYDRATED_REFERENCES = 6;
 const MAX_HYDRATED_REF_CHARS_PER_FILE = 12_000;
@@ -109,7 +109,7 @@ export function loadWorkspaceLayers(
         } else if (
           entry.isFile() &&
           entry.name.endsWith('.md') &&
-          !RESERVED_OKF_FILENAMES.has(entry.name)
+          !isReservedOrRoutingBundleMarkdown(entry.name)
         ) {
           try {
             const doc = parseOkfDocument(fs.readFileSync(full, 'utf-8'));
@@ -299,11 +299,7 @@ export async function loadWorkspaceLayersWithDecisionRanking(
   if (options?.dryRun) return base;
 
   const stack = resolveOksModelStack({ workspaceRoot: workspacePath });
-  if (
-    stack.decisionProvider !== 'google' &&
-    stack.decisionProvider !== 'jev' &&
-    stack.decisionProvider !== 'openai'
-  ) {
+  if (stack.decisionProvider !== 'google') {
     return base;
   }
 

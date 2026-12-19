@@ -205,8 +205,8 @@ export function enforceComputeTierFloor(tier: ComputeTier, minTier?: ComputeTier
 }
 
 export interface OksResolvedModelStack {
-  provider: 'google' | 'openai' | 'anthropic' | 'unconfigured';
-  decisionProvider: 'google' | 'jev' | 'openai' | 'anthropic' | 'heuristic';
+  provider: 'google' | 'unconfigured';
+  decisionProvider: 'google' | 'heuristic';
   lightModel: string;
   standardModel: string;
   deepModel: string;
@@ -218,9 +218,9 @@ export interface OksResolvedModelStack {
 }
 
 /**
- * Deterministically resolves the active role-based model stack (`< 1 ms`, 0 network calls).
+ * Deterministically resolves the active Google Gemini 4 + Decision 2 model stack (`< 1 ms`, 0 network calls).
  * Whenever `GEMINI_API_KEY` (`GOOGLE_API_KEY` / `GOOGLE_GENAI_API_KEY`) is detected, Google's
- * Gemini 4 tier trio (`hydrogen` -> `neon` -> `carbon`) + `gemini-decision-2` wins Priority #1
+ * Gemini 4 tier trio (`hydrogen` -> `neon` -> `carbon`) + `gemini-decision-2` is active
  * unless explicitly overridden in `workspace/_config/models.json` or `OKS_*_MODEL` env vars.
  */
 export function resolveOksModelStack(options?: {
@@ -255,64 +255,58 @@ export function resolveOksModelStack(options?: {
   const hasGeminiKey = Boolean(
     String(env.GEMINI_API_KEY || env.GOOGLE_API_KEY || env.GOOGLE_GENAI_API_KEY || '').trim()
   );
-  const hasOpenAiKey = Boolean(String(env.OPENAI_API_KEY || '').trim());
-  const hasAnthropicKey = Boolean(String(env.ANTHROPIC_API_KEY || '').trim());
-  const hasJevKey = Boolean(String(env.JEV_API_KEY || env.CF_API_TOKEN || '').trim());
 
   const forcedProvider = String(env.OKS_PROVIDER || fileOverrides.provider || '')
     .trim()
     .toLowerCase();
 
   let provider: OksResolvedModelStack['provider'] = 'unconfigured';
-  if (forcedProvider === 'google' || (hasGeminiKey && !forcedProvider)) {
-    provider = 'google';
-  } else if (forcedProvider === 'openai' || (!hasGeminiKey && hasOpenAiKey && !forcedProvider)) {
-    provider = 'openai';
-  } else if (
-    forcedProvider === 'anthropic' ||
-    (!hasGeminiKey && !hasOpenAiKey && hasAnthropicKey && !forcedProvider)
+  if (
+    forcedProvider === 'none' ||
+    forcedProvider === 'off' ||
+    forcedProvider === 'unconfigured'
   ) {
-    provider = 'anthropic';
-  } else if (hasGeminiKey) {
+    provider = 'unconfigured';
+  } else if (hasGeminiKey || forcedProvider === 'google') {
     provider = 'google';
   }
 
+  const rawDecProvider = String(
+    env.OKS_DECISION_PROVIDER || fileOverrides.decisionProvider || ''
+  )
+    .trim()
+    .toLowerCase();
   const rawDecOverride = String(
     env.OKS_DECISION_MODEL || fileOverrides.decisionModel || fileOverrides.decision || ''
   ).trim();
+  const lowerDec = rawDecOverride.toLowerCase();
+
   let decisionProvider: OksResolvedModelStack['decisionProvider'] = 'heuristic';
   let decisionModel = GEMINI_DECISION_MODEL as string;
 
-  if (rawDecOverride) {
-    const lowerDec = rawDecOverride.toLowerCase();
-    if (lowerDec.startsWith('jev/') || lowerDec.startsWith('clef/')) {
-      decisionProvider = 'jev';
-      decisionModel = rawDecOverride.split('/').slice(1).join('/');
-    } else if (lowerDec.startsWith('openai/')) {
-      decisionProvider = 'openai';
-      decisionModel = rawDecOverride.slice('openai/'.length);
-    } else if (lowerDec.startsWith('google/')) {
-      decisionProvider = 'google';
-      decisionModel = rawDecOverride.slice('google/'.length);
-    } else if (lowerDec === 'heuristic' || lowerDec === 'none' || lowerDec === 'off') {
-      decisionProvider = 'heuristic';
-      decisionModel = 'heuristic';
-    } else {
-      decisionProvider = hasGeminiKey ? 'google' : hasJevKey ? 'jev' : hasOpenAiKey ? 'openai' : 'heuristic';
-      decisionModel = rawDecOverride;
-    }
+  if (
+    rawDecProvider === 'heuristic' ||
+    rawDecProvider === 'none' ||
+    rawDecProvider === 'off' ||
+    lowerDec === 'heuristic' ||
+    lowerDec === 'none' ||
+    lowerDec === 'off'
+  ) {
+    decisionProvider = 'heuristic';
+    decisionModel = 'heuristic';
+  } else if (rawDecOverride) {
+    const cleanedDecModel = rawDecOverride
+      .replace(/^['"]|['"]$/g, '')
+      .replace(/^(?:googleai|google|models)\//i, '')
+      .trim();
+    decisionProvider = hasGeminiKey ? 'google' : 'heuristic';
+    decisionModel =
+      !cleanedDecModel || /^auto$/i.test(cleanedDecModel)
+        ? GEMINI_DECISION_MODEL
+        : cleanedDecModel;
   } else if (hasGeminiKey) {
     decisionProvider = 'google';
     decisionModel = GEMINI_DECISION_MODEL;
-  } else if (hasJevKey) {
-    decisionProvider = 'jev';
-    decisionModel = 'jev-1';
-  } else if (hasOpenAiKey) {
-    decisionProvider = 'openai';
-    decisionModel = 'gpt-6-luna';
-  } else if (hasAnthropicKey) {
-    decisionProvider = 'anthropic';
-    decisionModel = 'claude-haiku-4-5';
   }
 
   const lightModel = normalizeGemini4ModelId(

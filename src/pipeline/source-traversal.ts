@@ -1165,8 +1165,7 @@ export async function traverseVerifiedSourceGraph(options: {
   try {
     const stack = resolveOksModelStack({ workspaceRoot: wsAbs });
     canUseDecision =
-      Boolean(getApiKey()) &&
-      (stack.decisionProvider === 'google' || stack.decisionProvider === 'openai');
+      Boolean(getApiKey()) && stack.decisionProvider === 'google';
   } catch {
     canUseDecision = false;
   }

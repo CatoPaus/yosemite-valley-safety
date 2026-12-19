@@ -3,6 +3,7 @@
 > ### 🌐 Live Interactive Deployment
 > - **🚀 Interactive A2UI v1.0 Studio (Visuals + Audio + Quizzes + 48 KB PDF Verifier):** [https://catopaus.github.io/yosemite-valley-safety/](https://catopaus.github.io/yosemite-valley-safety/)
 > - **🕸️ OKF v0.3 Compounding Provenance Graph:** [https://catopaus.github.io/yosemite-valley-safety/viz.html](https://catopaus.github.io/yosemite-valley-safety/viz.html)
+> - **📦 Portable OKF v0.3 Bundle (Any AI Agent / Crawler):** [`llms.txt`](https://catopaus.github.io/yosemite-valley-safety/llms.txt) · [`bundle/CONTEXT.md`](https://catopaus.github.io/yosemite-valley-safety/bundle/CONTEXT.md) · [`bundle/index.md`](https://catopaus.github.io/yosemite-valley-safety/bundle/index.md)
 > - **🧬 Built Autonomously With:** [`CatoPaus/open-knowledge-studio`](https://github.com/CatoPaus/open-knowledge-studio) (`ICM` · `OKF v0.3` · `A2UI v1.0` · `gemini-decision-2` · `0` runtime npm dependencies)
 
 Autonomous **OKF v0.3 + A2UI v1.0** federal regulations & wilderness safety studio for **Yosemite National Park** covering **`36 CFR` & Superintendent's Compendium mandates**, Merced River swiftwater thresholds, granite rockfall awareness, black bear food-storage law (`36 CFR § 2.10`), Half Dome cable-route permits & lightning safety, seasonal tire chains, and YOSAR emergency response.
@@ -10,7 +11,7 @@ Autonomous **OKF v0.3 + A2UI v1.0** federal regulations & wilderness safety stud
 ---
 ## Underlying Engine — Open Knowledge Studio (`ICM` · `OKF v0.3` · `A2UI v1.0`)
 
-**Open Knowledge Studio** (`open-knowledge-studio`) is a zero-dependency grounded research, compounding knowledge graph, and interactive surface engine built in TypeScript and Node.js. It unites three open architectural pillars on top of the **Google AI Interactions & Decisions APIs (`/v1beta/interactions` · `/v1beta/decisions`)** and the **Google Gemini 4 Tier Architecture (`gemini-4-hydrogen` · `gemini-4-neon` · `gemini-4-carbon` + `gemini-decision-2`)**—with **zero runtime `npm` dependencies** and **zero external AI orchestration framework bloat**:
+**Open Knowledge Studio** (`open-knowledge-studio`) is a zero-dependency **OKF Factory** built in TypeScript and Node.js: **100% pure Google Gemini & Antigravity at build time, producing 100% vendor-neutral, portable knowledge bundles at consume time.** It unites three open architectural pillars on top of the **Google AI Interactions, Decisions & Voices APIs (`/v1beta/interactions` · `/v1beta/decisions` · `/v1beta/voices`)** and the **Google Gemini 4 Tier Architecture (`gemini-4-hydrogen` · `gemini-4-neon` · `gemini-4-carbon` + `gemini-decision-2`)**—with **zero runtime `npm` dependencies** and **zero external AI orchestration framework bloat**:
 
 1. **Interpretable Context Methodology (`ICM` — [`RinDig/Interpretable-Context-Methodology`](https://github.com/RinDig/Interpretable-Context-Methodology), Jake Van Clief, [`arXiv:2603.16021`](https://arxiv.org/abs/2603.16021)):** A declarative, filesystem-first 4-stage pipeline architecture (`01_research` → `02_script` → `03_visuals` → `04_audio`) where every context layer (`Layers 0–4`), assembled input prompt (`prompt_assembled.md`), reasoning/search trace (`thinking_trace.md`), zero-output-token System-1 decision log (`decision_trace.json`), and handoff artifact lives as plain Markdown, JSON, JPEG/PNG, or WAV on disk, paired with zero-token pipeline status inspection (`npm run cli:status`).
 2. **Open Knowledge Format (`OKF v0.3` — [`open-knowledge-format/open-knowledge-format`](https://github.com/open-knowledge-format/open-knowledge-format) · [Field Notes — Discussion #49](https://github.com/open-knowledge-format/open-knowledge-format/discussions/49)):** Dual-axis primary-registry & cadastral Open-Data reference hydration (`bundle/references/`), grounded provenance (`retrieved_at`, HTTP/HTML/PDF `last_modified`, `CSP: object-src 'none'` inline-viewer detection), structural domain-mismatch auditing, autonomous Turn-2 public evidence-gap resolution (`system_input`), interactive Intermission conflict adjudication (`x-okstudio-adjudications` via `cli:verify` at `<50ms` / `0` tokens), current-only `trust_tier` gating (`unverified` → `machine-confirmed` → `human-reviewed`), and a compounding multi-concept knowledge graph (`viz.html`).
@@ -41,7 +42,7 @@ Explore four end-to-end knowledge studios generated autonomously from this templ
 | **EU AI Act Open-Source & GPAI Guide** (`en-US` · Supra-National Software Law) | [🚀 Open Live Studio](https://catopaus.github.io/eu-ai-act-oss-guide/) | [🕸️ Knowledge Graph](https://catopaus.github.io/eu-ai-act-oss-guide/viz.html) | [`CatoPaus/eu-ai-act-oss-guide`](https://github.com/CatoPaus/eu-ai-act-oss-guide) — EU Cellar REST API (`Regulation (EU) 2024/1689` & `2026/1744`), European Commission `C(2025) 5045`, OSI `OSAID 1.0` (`31` sources, `14.6 min` dual-voice audio) |
 | **Yosemite Valley Visitor & Backcountry Safety** (`en-US` · Federal Wilderness Safety) | [🚀 Open Live Studio](https://catopaus.github.io/yosemite-valley-safety/) | [🕸️ Knowledge Graph](https://catopaus.github.io/yosemite-valley-safety/viz.html) | [`CatoPaus/yosemite-valley-safety`](https://github.com/CatoPaus/yosemite-valley-safety) — `36 CFR`, NPS Superintendent's Compendium, USGS Pohono Gage, NOAA CNRFC, Commons/Openverse (`59` sources, `11.3 min` dual-voice audio) |
 
-> **1-Click GitHub Pages Deployment Built In:** Every repository created from this template includes [`.github/workflows/pages.yml`](./.github/workflows/pages.yml). Once you push a completed run (`workspace/bundle/a2ui.html`) and set **Settings → Pages → Build and deployment → Source: GitHub Actions**, GitHub automatically serves your self-contained Studio at `/`, Provenance Graph at `/viz.html`, and raw `OKF v0.3` Markdown bundle at `/bundle/index.md` with **zero duplicate megabytes in Git** (see our production field notes in [`open-knowledge-format` Discussion #49](https://github.com/open-knowledge-format/open-knowledge-format/discussions/49)).
+> **1-Click GitHub Pages & Portable `llms.txt` Deployment Built In:** Every repository created from this template includes [`.github/workflows/pages.yml`](./.github/workflows/pages.yml). Once you push a completed run (`workspace/bundle/a2ui.html`) and set **Settings → Pages → Build and deployment → Source: GitHub Actions**, GitHub automatically serves your self-contained Studio at `/`, Provenance Graph at `/viz.html`, crawler-ready **`/llms.txt`**, and raw portable `OKF v0.3` + `ICM` bundle at `/bundle/index.md` & `/bundle/CONTEXT.md` with **zero duplicate megabytes in Git**—so any external LLM, agent, IDE, or RAG system (Gemini, Claude, ChatGPT, Grok, Cursor, local Gemma/Llama) can consume your verified knowledge bundle with zero runtime lock-in (see our production field notes in [`open-knowledge-format` Discussion #49](https://github.com/open-knowledge-format/open-knowledge-format/discussions/49)).
 
 ---
 
@@ -58,12 +59,12 @@ Most enterprise AI initiatives stall between prototype and revenue for one reaso
 | **Time & Cost per Deliverable** | `4–8 weeks` · `$15,000–$50,000` (SME + writer + designer + voice talent + web dev) | Cheap per chat turn, but **not shippable** as a certified customer product | **`~10 minutes` · `~$1.50` in API compute** for research, verified citations, visuals, dual-voice audio & interactive web app |
 | **Multilingual Market Expansion** | Separate translation, legal check & voice studio per country | Ad-hoc chat translation frequently alters regulated numerals & terms | **Instant localization** — auto-synthesizes regional UI, deterministic number/date speech rules & locked studio voices in any locale |
 | **Regulatory Drift & Maintenance** | Expensive periodic manual re-audits | **Silent decay** until a customer reports wrong advice | **Zero-token drift alerts** — cryptographic `SHA-256` checks flag the exact upstream source that changed so you re-compile in minutes |
-| **IP Ownership & Vendor Lock-In** | Scattered slide decks & agency source files | Locked inside proprietary SaaS seats, vector DBs & framework churn | **100% company-owned Git IP** — `0` runtime dependencies, `0` SaaS subscriptions, MIT-licensed Markdown + single-file offline HTML |
+| **IP Ownership & Vendor Lock-In** | Scattered slide decks & agency source files | Locked inside proprietary SaaS seats, vector DBs & framework churn | **100% company-owned Git IP** — pure Gemini factory outputs vendor-neutral `OKF v0.3` Markdown (`index.md`, `CONTEXT.md`, `llms.txt`) + offline HTML readable by **any** model or tool |
 
 1. **Unlock Revenue in High-Trust Markets:** Sell interactive compliance portals, customer onboarding studios, technical certifications, due-diligence briefings, and sales-enablement hubs into regulated B2B sectors (energy, legal, finance, industrial safety, healthcare, public sector) where buyers reject unverifiable AI summaries.
 2. **Protect Brand Equity & Reduce Regulatory Exposure:** Every published studio carries a machine- and human-verifiable chain of custody — what is verified in primary registries is cited verbatim, and what requires internal sign-off is explicitly flagged rather than guessed.
 3. **Compress Production Economics by >99%:** Ship complete multimodal products (grounded text, interactive checklists, case simulators, architecture diagrams, editorial illustrations, and studio voice narration) on demand instead of waiting weeks on external agencies.
-4. **Build Compounding Knowledge Equity, Not Disposable Chats:** Every verified run enriches a permanent, Git-versioned knowledge graph (`workspace/bundle/`) that your organization owns outright and can deploy anywhere — from public GitHub Pages to air-gapped enterprise intranets.
+4. **Build Compounding, Portable Knowledge Equity — Not Disposable Chats:** Every verified run enriches a permanent, Git-versioned `OKF v0.3` bundle (`workspace/bundle/` with auto-generated `index.md`, `CONTEXT.md`, and `llms.txt`) that your organization owns outright, deploys anywhere (from public GitHub Pages to air-gapped intranets), and feeds into any downstream AI agent or model with full provenance intact.
 
 ---
 
@@ -80,7 +81,7 @@ Instead of trapping intermediate agent state inside in-memory framework closures
 
 ### 2. Dynamic System-1 -> System-2 Cognitive Allocation (`gemini-decision-2` + Gemini 4 Trio)
 Instead of hardcoding one expensive frontier model across every task, stage contracts declare `model: auto` and `thinkingLevel: auto` with an optional `minTier` safety floor (`light | standard | deep`), letting **`gemini-decision-2`** (`POST /v1beta/decisions`, `0` output tokens, logged per stage in `decision_trace.json`) route and audit every stage across the Gemini 4 family:
-* **System-1 Decision Router, Gap Scorer, Visual QA & Voice Director (`gemini-decision-2` — `0` output tokens):** Evaluates `noul`, `choice`, and `score` checkpoints across 6 pipeline gates: **(1)** Stage 1/2 compute-tier & web-search routing, **(2)** `>6` reference bundle relevance ranking, **(3)** Stage 1 `open-gap` public-solvability scoring (`01_research_gap_solvability`), **(4)** post-Stage-1 superseded-source & authority-tier provenance auditing (`01_research_provenance_audit`), **(5)** Stage 3 multimodal embedded-text & pseudo-text scribble QA (`03_visuals_qa_*`), and **(6)** Stage 4 semantic dual-voice speaker-register routing (`04_audio_voice_director`)—with provider-abstract `OKS_DECISION_PROVIDER=google|jev|openai|auto` support and automatic `gemini-4-hydrogen` `LOW` fallback.
+* **System-1 Decision Router, Gap Scorer, Visual QA, Audio QA & Voice Director (`gemini-decision-2` — `0` output tokens):** Evaluates `noul`, `choice`, and `score` checkpoints across pipeline gates: **(1)** Stage 1/2 compute-tier & web-search routing, **(2)** `>6` reference bundle relevance ranking, **(3)** Stage 1 `open-gap` public-solvability & 1-hop child-link traversal scoring (`01_research_gap_solvability`), **(4)** post-Stage-1 superseded-source & authority-tier provenance auditing (`01_research_provenance_audit`), **(5)** Stage 3 high-resolution multimodal embedded-text, printed-digit & scribble QA (`03_visuals_qa_*`), and **(6)** Stage 4 semantic dual-voice speaker-register routing & verbatim orthographic-drift audio QA (`04_audio_voice_director`, `04_audio_qa_*`)—with automatic `gemini-decision-1` and `gemini-4-hydrogen` `LOW` fallback.
 * **Stage 1 (`01_research` — `minTier: standard` -> `gemini-4-neon` or `gemini-4-carbon` + Google Search + Turn-2 `system_input` Gap Resolver):** Scales dynamically from `gemini-4-neon` to `gemini-4-carbon` (`HIGH` thinking, `65,536` output budget) with byte-accurate inline citation weaving (`cleanGroundingLinks`), then automatically runs a targeted Turn-2 `system_input` (`previous_interaction_id`) grounded search pass to resolve publicly verifiable institutional/platform gaps before Intermission while auto-deferring strictly internal site items (`status: "check-later"`).
 * **Stage 2 (`02_script` — `minTier: light` -> `gemini-4-hydrogen` / `neon` / `carbon` + zero web access):** Operates in a sealed sandbox (`MEDIUM` thinking auto-cap for deterministic structured JSON within the `65,536` streaming ceiling) using *only* the verified Stage 1 artifact, persisted `x-okstudio-adjudications` decisions, and Layer 3 `voice_guide.md`—and supports `/v1beta/interactions` **`system_input`** (`mid-conversation-instructions` + `added_tools` / `removed_tools`) for stateful multi-turn refinement.
 
@@ -253,8 +254,10 @@ The workspace layout maps abstract context layers directly to disk directories:
     │   ├── voice_guide.md       # Global brand voice & 1:1 read-along pacing rules
     │   ├── locale.json          # Auto-synthesized non-English UI, TTS prosody & visualContext pack
     │   └── voice_locks.json     # Cached /v1beta/voices locked regional studio voice IDs
-    ├── bundle/                  # Layer 3: Persistent OKF v0.3 Knowledge Bundle (Git-Tracked)
-    │   ├── index.md             # Progressive disclosure directory listing (okf_version: "0.3")
+    ├── bundle/                  # Layer 3: Portable Vendor-Neutral OKF v0.3 Bundle (Git-Tracked)
+    │   ├── index.md             # OKF v0.3 progressive-disclosure directory listing (okf_version: "0.3")
+    │   ├── CONTEXT.md           # Auto-generated ICM routing table & OKF v0.3 consumer rules for any AI agent
+    │   ├── llms.txt             # Auto-generated llmstxt.org index for web crawlers & external LLMs
     │   ├── log.md               # Chronological audit log (## YYYY-MM-DD)
     │   ├── viz.html             # Self-contained Cytoscape.js + Marked graph explorer (--viz)
     │   ├── a2ui.html            # Latest multi-run A2UI v1.0 offline Studio mirror
@@ -288,11 +291,11 @@ npm install
 Create a `.env.local` file at the root of the project containing your Gemini API key (plus optional overrides if customizing decision/model tiers):
 ```env
 GEMINI_API_KEY="your-gemini-api-key"
-# Optional overrides (defaults shown):
-# OKS_DECISION_PROVIDER="auto"        # google | jev | openai | auto
-# OKS_MODEL_LIGHT="gemini-4-hydrogen"
-# OKS_MODEL_STANDARD="gemini-4-neon"
-# OKS_MODEL_DEEP="gemini-4-carbon"
+# Optional Gemini 4 / Decision 2 overrides (defaults shown):
+# OKS_DECISION_MODEL="gemini-decision-2"
+# OKS_LIGHT_MODEL="gemini-4-hydrogen"
+# OKS_STANDARD_MODEL="gemini-4-neon"
+# OKS_DEEP_MODEL="gemini-4-carbon"
 ```
 
 ---

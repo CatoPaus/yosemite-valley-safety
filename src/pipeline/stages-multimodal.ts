@@ -931,7 +931,7 @@ export async function runStage3Flow(input: {
           ));
       if (wantsTextFree) {
         const vStack = resolveOksModelStack({ workspaceRoot: workspacePath });
-        if (vStack.decisionProvider === 'google' || vStack.decisionProvider === 'openai') {
+        if (vStack.decisionProvider === 'google') {
           try {
             const maxVisualQaRetries = slot.referenceImages.length > 0 ? 2 : 1;
             const totalVisualUsage: InteractionUsageTelemetry = { ...imgRes.usage };
@@ -1677,11 +1677,7 @@ export async function directSemanticDualVoiceAssignment(options: {
 }> {
   const stack = resolveOksModelStack({ workspaceRoot: options.workspaceRoot });
 
-  if (
-    stack.decisionProvider === 'google' ||
-    stack.decisionProvider === 'jev' ||
-    stack.decisionProvider === 'openai'
-  ) {
+  if (stack.decisionProvider === 'google') {
     try {
       const questions: Record<string, DecisionQuestionSpec> = {};
       const blockListing: Array<Record<string, any>> = [];
@@ -2761,8 +2757,7 @@ export async function runStage4Flow(input: {
   const wantsAudioQa =
     !isExternalHttpTts &&
     contract.audioQa !== false &&
-    (stage4DecisionStack.decisionProvider === 'google' ||
-      stage4DecisionStack.decisionProvider === 'openai');
+    stage4DecisionStack.decisionProvider === 'google';
 
   const resultsByIdx: Array<{
     item: Stage4AudioManifestItem;

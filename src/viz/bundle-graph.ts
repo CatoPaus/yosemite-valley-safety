@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 
 import { formatLocaleTemplate, inferBcp47LanguageCode, loadWorkspaceLocale } from '../interactions/index.js';
-import { type OKFActorEvent, type OKFDocument, type OKFFrontmatter, type OKFSource, RESERVED_OKF_FILENAMES, type TrustTier, decodeHtmlEntities, enrichBareDomainSourceTitle, getOkfTrustTier, healOrphanOkfFootnotes, inferSourceMimeTypeFromUrl, isOkfBlank, isOkfConceptDocument, isOkfStale, normalizeCanonicalSourceUrl, normalizeHttpMimeType, normalizeOkfTags, normalizeVerified, parseOkfDocument, parseValidIsoTimestamp, serializeOkfDocument, shouldUpgradeSourceTitle } from '../okf/index.js';
+import { type OKFActorEvent, type OKFDocument, type OKFFrontmatter, type OKFSource, type TrustTier, decodeHtmlEntities, enrichBareDomainSourceTitle, getOkfTrustTier, healOrphanOkfFootnotes, inferSourceMimeTypeFromUrl, isOkfBlank, isOkfConceptDocument, isOkfStale, isReservedOrRoutingBundleMarkdown, normalizeCanonicalSourceUrl, normalizeHttpMimeType, normalizeOkfTags, normalizeVerified, parseOkfDocument, parseValidIsoTimestamp, regenerateBundleIndexes, serializeOkfDocument, shouldUpgradeSourceTitle } from '../okf/index.js';
 import { OKF_VIZ_CSS, OKF_VIZ_JS } from './client-assets.js';
 
 const OKF_TYPE_PALETTE: Record<string, string> = {
@@ -100,7 +100,7 @@ function resolveBundleLinkTarget(
 
   const withoutExt = relToBundle.replace(/\.md$/i, '');
   const baseName = path.posix.basename(`${withoutExt}.md`);
-  if (RESERVED_OKF_FILENAMES.has(baseName)) {
+  if (isReservedOrRoutingBundleMarkdown(baseName)) {
     return null;
   }
   return withoutExt;
@@ -209,7 +209,7 @@ export function walkBundleConcepts(bundleRoot: string): OKFConceptNode[] {
       } else if (
         entry.isFile() &&
         entry.name.endsWith('.md') &&
-        !RESERVED_OKF_FILENAMES.has(entry.name)
+        !isReservedOrRoutingBundleMarkdown(entry.name)
       ) {
         mdFiles.push(full);
       }
@@ -733,6 +733,13 @@ ${OKF_VIZ_JS}
 
   fs.mkdirSync(path.dirname(resolvedOutPath), { recursive: true });
   fs.writeFileSync(resolvedOutPath, html, 'utf-8');
+  if (concepts.length > 0 && path.dirname(resolvedOutPath) === resolvedRoot) {
+    try {
+      regenerateBundleIndexes(resolvedRoot);
+    } catch {
+      // Best-effort portable bundle index refresh
+    }
+  }
 
   return {
     concepts: concepts.length,

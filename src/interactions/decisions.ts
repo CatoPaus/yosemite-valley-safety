@@ -80,7 +80,7 @@ export interface DecisionTraceEntry {
 }
 
 export interface DecisionBatchResult {
-  provider: 'google' | 'jev' | 'openai' | 'generative-fallback';
+  provider: 'google' | 'generative-fallback';
   model: string;
   latencyMs: number;
   answers: Record<string, DecisionAnswer>;
@@ -137,77 +137,8 @@ export function buildGoogleDecisionsRequestBody(
 }
 
 /**
- * Formats questions for TypeSafe Jev / Cloudflare Clef (`/v1/systemone`).
- */
-export function buildJevDecisionsRequestBody(
-  input: DecisionInput,
-  questions: Record<string, DecisionQuestionSpec>,
-  model: string = 'jev-1'
-): Record<string, any> {
-  return buildGoogleDecisionsRequestBody(input, questions, model);
-}
-
-/**
- * Formats questions for OpenAI's Decisions API (`/v1/decisions`, mapping `noul` -> `predicate`).
- */
-export function buildOpenAiDecisionsRequestBody(
-  input: DecisionInput,
-  questions: Record<string, DecisionQuestionSpec>,
-  model: string = 'gpt-6-luna'
-): Record<string, any> {
-  const wireQuestions: Record<string, any> = {};
-  for (const [key, q] of Object.entries(questions)) {
-    const cleanKey = key.trim();
-    if (!cleanKey) continue;
-    if (q.type === 'noul') {
-      wireQuestions[cleanKey] = {
-        type: 'predicate',
-        instructions: q.instructions,
-        ...(q.trueDescription || q.falseDescription
-          ? {
-              criteria: {
-                ...(q.trueDescription ? { true_description: q.trueDescription } : {}),
-                ...(q.falseDescription ? { false_description: q.falseDescription } : {}),
-              },
-            }
-          : {}),
-      };
-    } else if (q.type === 'choice') {
-      wireQuestions[cleanKey] = {
-        type: 'choice',
-        instructions: q.instructions,
-        choices: { ...q.criteria },
-      };
-    } else {
-      wireQuestions[cleanKey] = {
-        type: 'score',
-        instructions: q.instructions,
-        criteria: q.criteria.filter((lvl) => String(lvl).trim().length > 0),
-      };
-    }
-  }
-
-  const normalizedInput =
-    typeof input === 'string'
-      ? input
-      : input.map((b) =>
-          b.type === 'text'
-            ? { type: 'input_text', text: b.text }
-            : b.type === 'image' && b.data
-              ? { type: 'input_image', image_url: `data:${b.mime_type};base64,${b.data}` }
-              : b
-        );
-
-  return {
-    model,
-    input: normalizedInput,
-    questions: wireQuestions,
-  };
-}
-
-/**
- * Normalizes raw answer payloads across Google (`/v1beta/decisions`), Jev (`/v1/systemone`),
- * and OpenAI (`/v1/decisions`) into a single typed `Record<string, DecisionAnswer>` shape.
+ * Normalizes raw answer payloads from Google (`/v1beta/decisions`) and structured JSON
+ * generative fallback responses (`gemini-4-hydrogen`) into a single typed `Record<string, DecisionAnswer>` shape.
  */
 export function normalizeDecisionAnswers(
   rawPayload: any,
@@ -414,141 +345,80 @@ async function runGenerativeDecisionFallback(
 
 /**
  * Evaluates a batch of bounded `noul`, `choice`, and `score` questions in a single forward pass
- * (`0` output tokens on native Decision APIs: Google `gemini-decision-2`, TypeSafe `Jev` / `Clef`,
- * or OpenAI `Decisions`), with optional automatic same-key fallback to `gemini-4-hydrogen` (`LOW`)
- * and automatic `decision_trace.json` logging when `stageDir` + `checkpoint` are supplied.
+ * (`0` output tokens on Google `POST /v1beta/decisions`: `gemini-decision-2` -> `gemini-decision-1`),
+ * with optional automatic same-key fallback to `gemini-4-hydrogen` (`LOW`) and automatic
+ * `decision_trace.json` logging when `stageDir` + `checkpoint` are supplied.
  */
 export async function evaluateDecisions(options: {
   input: DecisionInput;
   questions: Record<string, DecisionQuestionSpec>;
   workspaceRoot?: string;
-  provider?: 'google' | 'jev' | 'openai';
+  provider?: 'google';
   model?: string;
   stageDir?: string;
   checkpoint?: string;
   allowGenerativeFallback?: boolean;
 }): Promise<DecisionBatchResult> {
   const stack = resolveOksModelStack({ workspaceRoot: options.workspaceRoot });
-  const targetProvider =
-    options.provider ||
-    (stack.decisionProvider === 'google' ||
-    stack.decisionProvider === 'jev' ||
-    stack.decisionProvider === 'openai'
-      ? stack.decisionProvider
-      : 'google');
-  const targetModel = options.model || stack.decisionModel || GEMINI_DECISION_MODEL;
+  const targetModel =
+    options.model ||
+    (stack.decisionModel && stack.decisionModel !== 'heuristic'
+      ? stack.decisionModel
+      : GEMINI_DECISION_MODEL);
   const startMs = Date.now();
 
   let batchResult: DecisionBatchResult;
 
   try {
-    if (targetProvider === 'jev') {
-      const jevKey = String(process.env.JEV_API_KEY || process.env.CF_API_TOKEN || '').trim();
-      if (!jevKey) {
-        throw new Error('Missing JEV_API_KEY or CF_API_TOKEN for Jev / Clef Decision provider.');
-      }
-      const endpoint = process.env.OKS_JEV_API_URL || 'https://api.typesafe.ai/v1/systemone';
-      const body = buildJevDecisionsRequestBody(options.input, options.questions, targetModel);
-      const res = await fetch(endpoint, {
+    const apiKey = getApiKey();
+    const endpoint = process.env.OKS_GOOGLE_DECISIONS_URL || DECISIONS_API_URL;
+    const sendGoogleDecision = async (mdl: string) =>
+      fetch(endpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${jevKey}`,
+          'Api-Revision': INTERACTIONS_API_REVISION,
+          'x-goog-api-key': apiKey,
         },
-        body: JSON.stringify(body),
+        body: JSON.stringify(buildGoogleDecisionsRequestBody(options.input, options.questions, mdl)),
       });
-      if (!res.ok) {
-        throw new Error(`Jev Decision API error [${res.status}]: ${await res.text()}`);
-      }
-      const data: any = await res.json();
-      const answers = normalizeDecisionAnswers(data, options.questions);
-      const inToks = Number(data?.usage?.input_tokens ?? data?.usage?.total_input_tokens ?? 0);
-      batchResult = {
-        provider: 'jev',
-        model: targetModel,
-        latencyMs: Date.now() - startMs,
-        answers,
-        usage: { inputTokens: inToks, thoughtsTokens: 0, outputTokens: 0, totalTokens: inToks },
-      };
-    } else if (targetProvider === 'openai') {
-      const openAiKey = String(process.env.OPENAI_API_KEY || '').trim();
-      if (!openAiKey) {
-        throw new Error('Missing OPENAI_API_KEY for OpenAI Decisions provider.');
-      }
-      const endpoint = process.env.OKS_OPENAI_DECISIONS_URL || 'https://api.openai.com/v1/decisions';
-      const body = buildOpenAiDecisionsRequestBody(options.input, options.questions, targetModel);
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${openAiKey}`,
-        },
-        body: JSON.stringify(body),
-      });
-      if (!res.ok) {
-        throw new Error(`OpenAI Decisions API error [${res.status}]: ${await res.text()}`);
-      }
-      const data: any = await res.json();
-      const answers = normalizeDecisionAnswers(data, options.questions);
-      const inToks = Number(data?.usage?.input_tokens ?? data?.usage?.total_input_tokens ?? 0);
-      batchResult = {
-        provider: 'openai',
-        model: targetModel,
-        latencyMs: Date.now() - startMs,
-        answers,
-        usage: { inputTokens: inToks, thoughtsTokens: 0, outputTokens: 0, totalTokens: inToks },
-      };
-    } else {
-      const apiKey = getApiKey();
-      const endpoint = process.env.OKS_GOOGLE_DECISIONS_URL || DECISIONS_API_URL;
-      const sendGoogleDecision = async (mdl: string) =>
-        fetch(endpoint, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Api-Revision': INTERACTIONS_API_REVISION,
-            'x-goog-api-key': apiKey,
-          },
-          body: JSON.stringify(buildGoogleDecisionsRequestBody(options.input, options.questions, mdl)),
-        });
 
-      let usedGoogleModel = targetModel;
-      let res = await sendGoogleDecision(usedGoogleModel);
-      if (
-        !res.ok &&
-        usedGoogleModel === GEMINI_DECISION_MODEL &&
-        (res.status === 404 || res.status === 429 || res.status >= 500)
-      ) {
-        await res.text().catch(() => '');
-        usedGoogleModel = GEMINI_DECISION_FALLBACK_MODEL;
-        res = await sendGoogleDecision(usedGoogleModel);
-      }
-      if (!res.ok) {
-        const errText = await res.text();
-        const err: any = new Error(
-          `Gemini Decisions API Error (${usedGoogleModel}) [${res.status} ${res.statusText}]: ${errText}`
-        );
-        err.statusCode = res.status;
-        throw err;
-      }
-      const data: any = await res.json();
-      const answers = normalizeDecisionAnswers(data, options.questions);
-      const rawUsage = data?.usage || {};
-      const inToks = Number(rawUsage.total_input_tokens ?? 0);
-      const outToks = Number(rawUsage.total_output_tokens ?? 0);
-      batchResult = {
-        provider: 'google',
-        model: usedGoogleModel,
-        latencyMs: Date.now() - startMs,
-        answers,
-        usage: {
-          inputTokens: inToks,
-          thoughtsTokens: 0,
-          outputTokens: outToks,
-          totalTokens: Number(rawUsage.total_tokens ?? inToks + outToks),
-        },
-      };
+    let usedGoogleModel = targetModel;
+    let res = await sendGoogleDecision(usedGoogleModel);
+    if (
+      !res.ok &&
+      usedGoogleModel === GEMINI_DECISION_MODEL &&
+      (res.status === 404 || res.status === 429 || res.status >= 500)
+    ) {
+      await res.text().catch(() => '');
+      usedGoogleModel = GEMINI_DECISION_FALLBACK_MODEL;
+      res = await sendGoogleDecision(usedGoogleModel);
     }
+    if (!res.ok) {
+      const errText = await res.text();
+      const err: any = new Error(
+        `Gemini Decisions API Error (${usedGoogleModel}) [${res.status} ${res.statusText}]: ${errText}`
+      );
+      err.statusCode = res.status;
+      throw err;
+    }
+    const data: any = await res.json();
+    const answers = normalizeDecisionAnswers(data, options.questions);
+    const rawUsage = data?.usage || {};
+    const inToks = Number(rawUsage.total_input_tokens ?? 0);
+    const outToks = Number(rawUsage.total_output_tokens ?? 0);
+    batchResult = {
+      provider: 'google',
+      model: usedGoogleModel,
+      latencyMs: Date.now() - startMs,
+      answers,
+      usage: {
+        inputTokens: inToks,
+        thoughtsTokens: 0,
+        outputTokens: outToks,
+        totalTokens: Number(rawUsage.total_tokens ?? inToks + outToks),
+      },
+    };
   } catch (err: any) {
     const hasMediaBlocks =
       Array.isArray(options.input) && options.input.some((b) => b.type !== 'text');
@@ -589,7 +459,7 @@ export interface StageComputeRouteResult {
   thinkingLevel: ThinkingLevel;
   fallbackModel: string;
   fallbackThinkingLevel: ThinkingLevel;
-  routedBy: 'pinned' | 'deterministic' | 'google' | 'jev' | 'openai' | 'generative-fallback';
+  routedBy: 'pinned' | 'deterministic' | 'google' | 'generative-fallback';
   taskMode?: 'binary_or_rubric' | 'generative';
   needsWebSearch?: number;
   confidence?: number;
@@ -642,12 +512,7 @@ export async function routeStageComputeWithDecision(options: {
   }
 
   const deterministicTier = enforceComputeTierFloor(options.defaultTier, options.minTier);
-  if (
-    options.dryRun ||
-    (stack.decisionProvider !== 'google' &&
-      stack.decisionProvider !== 'jev' &&
-      stack.decisionProvider !== 'openai')
-  ) {
+  if (options.dryRun || stack.decisionProvider !== 'google') {
     const sel = selectGemini4TierModel(deterministicTier, stack, {
       minThinkingLevel: options.minThinkingLevel,
     });
