@@ -1,20 +1,20 @@
 {
   "assets": [
     {
-      "file": "open_openverse_overview_yosemite_valley_merced_river_cathedral_8f450bfe.webp",
+      "file": "open_commons_overview_01_yosemite_national_park_half_dome_96aabcae.jpg",
       "slots": [
         "overview"
       ],
-      "license": "CC0-1.0",
-      "title": "Yosemite Valley: Merced River, Cathedral",
-      "author": "thegetty",
-      "sourceUrl": "https://www.rawpixel.com/image/14273760/image-plant-tree-art",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "provider": "openverse",
-      "mimeType": "image/webp",
-      "bytes": 357412,
-      "sha256": "8f450bfee0e0b5944bf530be57be9efd2bc552c4a4c893638ed39393c012e8a7",
-      "retrievedAt": "2026-12-18T06:52:55.836Z"
+      "license": "CC-BY-3.0",
+      "title": "01-yosemite national park half-dome",
+      "author": "HjalmarGerbig",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:01-yosemite_national_park_half-dome.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "provider": "commons",
+      "mimeType": "image/jpeg",
+      "bytes": 382434,
+      "sha256": "96aabcae138b2b11d63b3facf7c59c560b25ccff7aab6183625c358fd78da473",
+      "retrievedAt": "2026-12-19T12:57:47.251Z"
     },
     {
       "file": "open_commons_module_01_8_the_vernal_fall_yosemite_valley_9027e573.jpg",
@@ -29,23 +29,54 @@
       "mimeType": "image/jpeg",
       "bytes": 370503,
       "sha256": "9027e5730b93d767019add8a707753d8998caaab29ca7caeb1458c868aac531e",
-      "retrievedAt": "2026-12-18T06:52:58.903Z"
+      "retrievedAt": "2026-12-19T12:57:50.670Z"
     },
     {
-      "file": "open_commons_module_03_cable_route_on_half_dome_4141578833_87be6ea3.jpg",
+      "file": "open_commons_module_02_capital_improvement_project_on_flathead_nati_7f353ffd.jpg",
+      "slots": [
+        "module_02"
+      ],
+      "license": "Public Domain",
+      "title": "Capital Improvement Project on Flathead National Forest (9425275920)",
+      "author": "Forest Service Northern Region from Missoula, MT, USA",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Capital_Improvement_Project_on_Flathead_National_Forest_(9425275920).jpg",
+      "provider": "commons",
+      "mimeType": "image/jpeg",
+      "bytes": 471309,
+      "sha256": "7f353ffd45b10eabec9491db3bd6abcfba829adf216b07d9d0b20e97de9256c9",
+      "retrievedAt": "2026-12-19T12:57:53.907Z"
+    },
+    {
+      "file": "open_openverse_module_03_half_dome_and_cables_view_from_subdome_e65d421e.jpg",
       "slots": [
         "module_03"
       ],
       "license": "CC-BY-2.0",
-      "title": "Cable Route on Half Dome (4141578833)",
-      "author": "Thatcher Clay",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cable_Route_on_Half_Dome_(4141578833).jpg",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "provider": "commons",
+      "title": "Half Dome and cables, view from Subdome",
+      "author": "mjambon",
+      "sourceUrl": "https://www.flickr.com/photos/62788663@N04/14524384815",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "provider": "openverse",
       "mimeType": "image/jpeg",
-      "bytes": 241898,
-      "sha256": "87be6ea3441285c3705c60b01b7d5c380c6d1831d6f3b15830123235d6022a06",
-      "retrievedAt": "2026-12-18T06:53:19.185Z"
+      "bytes": 134732,
+      "sha256": "e65d421ee2de4d49262d2886c0ab0561e4ab47b74692b3aaf10e2fcb4e149ecb",
+      "retrievedAt": "2026-12-19T12:57:56.518Z"
+    },
+    {
+      "file": "open_openverse_module_04_king_fire_9f695c86.jpg",
+      "slots": [
+        "module_04"
+      ],
+      "license": "PDM-1.0",
+      "title": "King Fire",
+      "author": "National Interagency Fire Center",
+      "sourceUrl": "https://www.flickr.com/photos/165415395@N07/51298755366",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "provider": "openverse",
+      "mimeType": "image/jpeg",
+      "bytes": 206838,
+      "sha256": "9f695c8697a0f01d4c2735b9993f3bee8bd0e63260eac909cbe03a31272f4b1b",
+      "retrievedAt": "2026-12-19T12:57:59.258Z"
     }
   ]
 }

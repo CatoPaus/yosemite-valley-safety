@@ -1,8 +1,8 @@
-# Yosemite Valley Visitor and Backcountry Safety Guide — Portable OKF v0.3 + ICM Routing Map (`CONTEXT.md`)
+# Yosemite Valley Visitor and Trail Safety Guide — Portable OKF v0.3 + ICM Routing Map (`CONTEXT.md`)
 
-> Authoritative National Park Service, USGS, and NOAA/NWS ground-truth safety playbook covering water hazards, bear and wildlife regulations, rockfall and trail risks, environmental and winter hazards, emergency response realities, and evidence gaps for Yosemite Valley and adjacent high-traffic corridors.
+> Primary-source regulatory and empirical safety reference covering water hazards, black bear food-storage law, geologic and trail risks, seasonal weather and smoke protocols, and YOSAR emergency response in Yosemite Valley.
 
-Portable, vendor-neutral **Open Knowledge Format (`OKF v0.3`, `okf_version: "0.3"`)** bundle (1 concept: 1 `human-reviewed`, 0 `machine-confirmed`, 62 cited source entry/entries · License: `Apache-2.0`). Consumable by **any** AI agent, LLM, IDE, or RAG pipeline (Gemini, Claude, ChatGPT, Grok, Cursor, local Gemma/Llama, or deterministic code) with **zero runtime dependencies**.
+Portable, vendor-neutral **Open Knowledge Format (`OKF v0.3`, `okf_version: "0.3"`)** bundle (1 concept: 1 `human-reviewed`, 0 `machine-confirmed`, 40 cited source entry/entries · License: `Apache-2.0`). Consumable by **any** AI agent, LLM, IDE, or RAG pipeline (Gemini, Claude, ChatGPT, Grok, Cursor, local Gemma/Llama, or deterministic code) with **zero runtime dependencies**.
 
 ---
 
@@ -19,7 +19,7 @@ Portable, vendor-neutral **Open Knowledge Format (`OKF v0.3`, `okf_version: "0.3
 
 | Concept | Type | Status | Trust Tier | Freshness | Sources |
 | :--- | :--- | :--- | :--- | :--- | ---: |
-| [Yosemite Valley Visitor and Backcountry Safety Guide](research/yosemite-valley-visitor-and-backcountry-safety.md) | `Playbook` | `stable` | `human-reviewed` (`human:Cato-Paus-Skrede`) | fresh (until `2027-01-17T06:47:17Z`) | 62 |
+| [Yosemite Valley Visitor and Trail Safety Guide](research/yosemite-valley-visitor-and-trail-safety-guide.md) | `Regulatory Guide` | `stable` | `human-reviewed` (`human:Cato-Paus-Skrede`) | fresh (until `2027-01-18T12:53:06Z`) | 40 |
 
 ---
 

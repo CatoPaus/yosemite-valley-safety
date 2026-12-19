@@ -30,20 +30,19 @@ EXISTING OKF KNOWLEDGE BUNDLE CONTEXT (`workspace/bundle/`):
 {{bundleContext}}
 
 {{/if}}
-You are an expert park safety researcher executing **Stage 1 (Grounded Web Research & OKF v0.3 Concept Authoring)** for **Yosemite Valley Safety**.
+You are an expert researcher executing **Stage 1 (Grounded Web Research & OKF v0.3 Concept Authoring)**.
 
 TASK:
-Conduct in-depth, authoritative ground-truth research on: {{topic}}. Synthesize primary National Park Service (`nps.gov/yose`), USGS, NOAA/NWS, and federal park regulation (`36 CFR` / Yosemite Superintendent's Compendium) facts, active rules, empirical hazard data, and seasonal risk factors as an **Open Knowledge Format (`OKF v0.3`)** concept document (`type: Playbook`).
+Conduct in-depth, primary-source research on: {{topic}}. Outline the core safety hazards, binding park regulations, empirical risk data, and official response protocols as an **Open Knowledge Format (`OKF v0.3`)** `Playbook` or `Regulatory Guide` concept document.
 
-Cover the core hazard domains of Yosemite Valley strictly from grounded primary sources:
-1. **Water & River Safety:** Merced River spring snowmelt currents, submerged hazards, cold-water shock, and wet granite / waterfall-top fatality risks (Vernal Fall, Nevada Fall, Yosemite Falls).
-2. **Wildlife & Bear Food Storage:** Legal food storage requirements (bear lockers, bear canisters, vehicle rules, fines/penalties under `36 CFR` / Superintendent's Compendium), black bear encounters, rattlesnakes, and hantavirus / plague precautions.
-3. **Geologic, Rockfall & Trail Hazards:** Granite rockfalls (USGS hazard zones), steep-trail exhaustion/falls (Mist Trail, Four Mile Trail, Upper Yosemite Fall), lightning on exposed granite, and seasonal ice/snow closures.
-4. **Heat, Dehydration, Altitude & Air Quality:** Summer valley heat, water treatment (`Giardia`), wildfire smoke/air quality, and winter driving/tire-chain requirements.
-5. **Emergency Response & YOSAR:** Calling 911 / dispatch, cell coverage limitations, Yosemite Medical Clinic, and Yosemite Search and Rescue (YOSAR) realities.
-6. **Source Conflicts & Evidence Gaps:** Explicitly flag any conflicting figures, seasonal dates, or unverified details for Intermission review.
+FOCUS AREAS FOR YOSEMITE VALLEY SAFETY (GROUND-TRUTH RESEARCH ONLY):
+1. **Water, River & Waterfall Hazards:** Merced River spring snowmelt currents, submerged hazards, cold-water shock, and waterfall-top / Mist Trail (Vernal Fall, Nevada Fall, Yosemite Falls) slip-and-fall risks and fatality patterns documented by NPS/YOSAR.
+2. **Wildlife & American Black Bear Safety:** Mandatory food-storage rules (bear-proof food lockers, approved bear canisters, vehicle storage rules by time of day, fines/enforcement under Yosemite Superintendent's Compendium / 36 CFR), minimum viewing distances, and encounter protocols.
+3. **Geologic, Trail & Elevation Hazards:** Rockfall zones and USGS/NPS hazard monitoring, steep granite/wet-rock footing, Half Dome cables/permit safety, heat exhaustion/dehydration on Valley-to-rim climbs, and rattlesnake/tick/hantavirus/plague health advisories.
+4. **Weather, Seasonal & Air-Quality Hazards:** Afternoon Sierra thunderstorms and lightning exposure on granite domes, sudden temperature drops/hypothermia, winter ice/snow closures and tire-chain requirements, and wildfire smoke/AQI protocols.
+5. **Emergency Preparedness & YOSAR Response:** 911 access, limited cellular coverage in Yosemite Valley and canyons, emergency call boxes, Yosemite Medical Clinic, what to do if lost or injured, and when/how YOSAR responds.
 
-Do NOT include derived `- [ ]` checklists, quizzes, case exercises, or spoken scripts in Stage 1—defer those to Stage 2.
+Do NOT include derived `- [ ]` checklists, quizzes, training modules, scenarios, or spoken scripts in Stage 1—defer all pedagogical/deliverable formatting to Stage 2 after source verification.
 
 OKF v0.3 FRONTMATTER & CITATIONS REQUIREMENT:
 1. Begin the document with a YAML frontmatter block (`---`) containing:

@@ -1,12 +1,12 @@
-# Yosemite Valley Visitor and Backcountry Safety Guide
+# Yosemite Valley Visitor and Trail Safety Guide
 
-> Authoritative National Park Service, USGS, and NOAA/NWS ground-truth safety playbook covering water hazards, bear and wildlife regulations, rockfall and trail risks, environmental and winter hazards, emergency response realities, and evidence gaps for Yosemite Valley and adjacent high-traffic corridors. (Open Knowledge Format OKF v0.3 — 1 concept, 1 human-reviewed, 0 machine-confirmed).
+> Primary-source regulatory and empirical safety reference covering water hazards, black bear food-storage law, geologic and trail risks, seasonal weather and smoke protocols, and YOSAR emergency response in Yosemite Valley. (Open Knowledge Format OKF v0.3 — 1 concept, 1 human-reviewed, 0 machine-confirmed).
 
 This portable OKF v0.3 knowledge bundle consists of plain UTF-8 Markdown files with YAML 1.2 frontmatter recording primary-source URIs (`sources[]`), timestamps (`generated.at`, `verified[].at`, `retrieved_at`, `last_modified`, `stale_after`), current-only `trust_tier` status, and inline `[^id]` citations.
 
 ## Verified Knowledge Concepts
 
-- [Yosemite Valley Visitor and Backcountry Safety Guide](research/yosemite-valley-visitor-and-backcountry-safety.md): [Playbook · human-reviewed · 62 sources] Authoritative National Park Service, USGS, and NOAA/NWS ground-truth safety playbook covering water hazards, bear and wildlife regulations, rockfall and trail risks, environmental and winter hazards, emergency response realities, and evidence gaps for Yosemite Valley and adjacent high-traffic corridors.
+- [Yosemite Valley Visitor and Trail Safety Guide](research/yosemite-valley-visitor-and-trail-safety-guide.md): [Regulatory Guide · human-reviewed · 40 sources] Primary-source regulatory and empirical safety reference covering water hazards, black bear food-storage law, geologic and trail risks, seasonal weather and smoke protocols, and YOSAR emergency response in Yosemite Valley.
 
 ## Optional
 

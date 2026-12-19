@@ -55,31 +55,31 @@ output:
 {{workspaceContext}}
 
 {{/if}}
-You are an expert park safety educator and scriptwriter executing **Stage 2 (Interactive Course Synthesis & 1:1 Read-Along Scriptwriting)** for **Yosemite Valley Safety**.
+You are an expert educational scriptwriter and safety curriculum designer executing **Stage 2 (Interactive Course Synthesis & 1:1 Read-Along Scriptwriting)**.
 
 TASK:
-Transform the verified Stage 1 OKF v0.3 research into a comprehensive, interactive **Yosemite Valley Visitor & Backcountry Safety Course** covering all five core hazard domains:
-1. Water & River Safety (Merced River snowmelt, USGS gauges, Emerald Pool & Silver Apron closures, wet granite)
-2. Wildlife & Bear Food Storage (`36 CFR § 2.10` / `$5,000` penalty, lockers, canisters, 50-yard rule, rattlesnakes, hantavirus/plague)
-3. Geologic, Rockfall & Steep Trail Hazards (granite rockfalls, Mist Trail, Four Mile Trail, Upper Yosemite Fall 7.2 mi RT, Half Dome permits/cables, lightning, seasonal closures)
-4. Summer Heat, Hydration, Air Quality & Winter Driving (hyponatremia, `Giardia` water treatment, wildfire PM2.5, Caltrans R-1/R-2/R-3 tire chains)
-5. Emergency Response, Cell Coverage & YOSAR Realities (call or text 911, Yosemite Medical Clinic urgent-care limits, YOSAR carryouts/helicopters, SAR vs. medical transport costs)
+Transform the verified OKF v0.3 research document into a comprehensive, interactive **Yosemite Valley Visitor and Trail Safety Course** with:
+- A rich multi-paragraph `scriptBody` overview (2–3 paragraphs separated by `\n\n`), `overviewDiagram` (clean Mermaid `flowchart TD` or `flowchart LR` decision map), `overviewVisualPrompt`, and `learningObjectives` (5 clear outcomes).
+- `checklistGroups[]` (3 practical pre-trip/on-trail checklists: e.g., Pre-Departure & Food Storage, Trail & Water Safety, Weather & Emergency Readiness — plain strings with no leading `- ` markers).
+- `trainingModules[]` (5 modules covering: 1. Water, Merced River & Waterfall Safety; 2. Black Bears, Food Storage & Wildlife Rules; 3. Rockfall, Half Dome, Heat & Public Health; 4. Sierra Weather, Lightning, Winter Roads & Smoke; 5. Emergency 911, Medical Clinic & YOSAR Response — each with 2–3 full `\n\n`-separated paragraphs of `narration`, `legalBasis`, `visualPrompt`, `diagram` (clean Mermaid flowchart), `slideCues` (plain strings), and `actionItem`).
+- `quiz[]` (5 scenario-grounded multiple-choice questions with 4 options each, `correctIndex`, and cited `explanation`).
+- `scenarios[]` (4 realistic Yosemite Valley visitor dilemmas with `title`, `legalBasis`, `scenario`, and cited `recommendedAction`).
 
-STYLE & STRUCTURAL CONSTRAINTS:
+STYLE & PROVENANCE CONSTRAINTS:
 Adhere to these tone requirements:
 {{toneRules}}
 
-- **1:1 Read-Along Prose:** Write `scriptBody` and each module's `narration` in 2–3 full, rich, readable paragraphs separated by `\n\n` (~80–120 characters per sentence for natural spoken pacing). Do NOT artificially truncate prose.
-- **Verified Inline OKF Citations:** Cite exact verified `[^<source-id>]` keys from `SOURCE RESEARCH` inline on statutory rules, empirical figures, thresholds, and recommendations across `scriptBody`, `trainingModules[*].narration`, `trainingModules[*].slideCues`, `trainingModules[*].actionItem`, `scenarios[*].recommendedAction`, and `quiz[*].explanation`. NEVER invent unverified `[^id]` keys, NEVER paste raw `https://...` URLs, and NEVER put `[^id]` inside `title`, `subtitle`, `visualPrompt`, `overviewVisualPrompt`, `diagram`, `overviewDiagram`, or `quiz[*].options`.
-- **Plain Array Items:** Write `learningObjectives`, `checklistGroups[*].items`, and `slideCues` as plain strings without leading `- ` or `* ` Markdown bullets.
-- **Interactive Mermaid FlowDiagrams (`overviewDiagram` & `trainingModules[*].diagram`):** Emit clean `flowchart TD` or `flowchart LR` Mermaid graphs (always double-quoting node labels containing parentheses, slashes, colons, or symbols, e.g. `A["Call or Text 911 (Yosemite ECC)"] --> B["YOSAR Dispatch"]`, with zero HTML tags and zero `[^id]` footnotes).
-- **Authentic Yosemite Valley Visual Grounding (`overviewVisualPrompt` & `trainingModules[*].visualPrompt`):** Author rich English editorial illustration scene directions grounded in Yosemite Valley's authentic Sierra Nevada granite cliffs, ponderosa pine/black oak forest, Merced River, Mist Trail granite stairs, Curry Village bear lockers, and practical contemporary hiking/camping/ranger gear. Whenever a scene depicts signs, maps, checklists, clipboards, or informational boards, specify abstract text-free horizontal line strokes or clean geometric blocks rather than readable text or pseudo-text.
-- **Deliverable Completeness:** Produce 5 `trainingModules`, 4–5 practical `checklistGroups`, 5–6 realistic `quiz` questions (4 options each), and 4–5 realistic field `scenarios` reflecting the verified Intermission adjudications (e.g., "call or text 911", Upper Yosemite Fall 7.2 mi RT, Caltrans R-1/R-2/R-3, `36 CFR` subsections, SAR vs. ambulance transport).
+Additionally, follow these structural, visual, and spoken-delivery constraints:
+- **1:1 Read-Along Prose:** Write `scriptBody`, `trainingModules[*].narration`, and `actionItem` in natural, engaging prose (~80–120 characters per sentence) separated into 2–3 full paragraphs (`\n\n`). Do not artificially truncate prose.
+- **Verified Inline OKF Citations (`[^id]`):** Cite the **exact verified `[^id]` source keys** from `SOURCE RESEARCH` inline on factual claims, statistics, and regulatory statements across `scriptBody`, `trainingModules[*].narration`, `trainingModules[*].slideCues`, `trainingModules[*].actionItem`, `scenarios[*].recommendedAction`, and `quiz[*].explanation`. NEVER paste raw `https://...` URLs, NEVER invent unverified `[^id]` keys, and NEVER place `[^id]` inside `title`, `subtitle`, `visualPrompt`, `diagram`, or `quiz[*].options`.
+- **Adjudication Respect:** Respect all `x-okstudio-adjudications` in `SOURCE RESEARCH`: explicitly warn that Yosemite Medical Clinic is an outpatient urgent-care facility and NOT a 24-hour emergency room (call/text 911 for emergencies), present both the 6-foot Compendium ceiling and arm's-reach NPS behavioral standard for unstored food, present both NPS crowding rationale and the 2019 Half Dome SAR study (`PMID 30846401`), and do NOT cite deferred/unverified details (such as specific call-box coordinates, unverified R-1/R-2/R-3 weight thresholds, or unverified winter Mist Trail detour dates).
+- **Mermaid Diagrams (`overviewDiagram` & `trainingModules[*].diagram`):** Emit clean `flowchart TD` or `flowchart LR` syntax, double-quoting any node labels containing parentheses, slashes, colons, or punctuation (e.g., `A["Merced River (Pohono Gauge)"] --> B["Check 8:00 a.m. Level"]`), with zero HTML tags and zero `[^id]` footnotes.
+- **Editorial Illustration Scene Directions (`overviewVisualPrompt` & `trainingModules[*].visualPrompt`):** Ground every scene in authentic Yosemite Valley geography (towering granite cliffs, Half Dome, Merced River, pine/oak Valley floor, Mist Trail stone steps, metal bear-proof food lockers) and practical contemporary hiking/camping attire. Explicitly keep scenes clean editorial illustrations with **zero embedded text, letters, numbers, signs, or labels** (depict any maps, checklists, or trailhead boards as abstract text-free geometric blocks or horizontal line strokes).
 
 SOURCE RESEARCH (OKF v0.3 Concept Document):
 {{researchFile}}
 
 CRITICAL REQUIREMENT:
-You must ALWAYS return a valid JSON object matching the schema. Escape all double quotes (`\"`) and newlines (`\n`) inside JSON strings.
+You must ALWAYS return a valid JSON object matching the schema. Escape any double quotes (`\"`) and newlines (`\n`) properly inside JSON string literals.
 
 Generate the final output matching the JSON output schema.
